@@ -1,35 +1,34 @@
 {
  "_meta": {
   "term": "1268",
-  "week": "11/16/2026",
-  "weekStart": "2026-11-16",
-  "weekEnd": "2026-11-22",
-  "generated": "2026-11-19",
+  "week": "11/30/2026",
+  "weekStart": "2026-11-30",
+  "weekEnd": "2026-12-06",
+  "generated": "2026-11-29",
   "source": "https://courses.erppub.osu.edu/psc/ps/EMPLOYEE/PUB/c/OSR_CUSTOM_MENU.OSR_ROOM_MATRIX.GBL",
   "requests": 427,
   "cacheReplay": false,
-  "wallClockSeconds": 280.5,
+  "wallClockSeconds": 323.3,
   "counts": {
    "roomsRequested": 425,
    "roomsParsed": 425,
-   "events": 548,
-   "distinctEventIds": 354,
-   "roomsWithEvents": 217,
+   "events": 459,
+   "distinctEventIds": 283,
+   "roomsWithEvents": 204,
    "eventTypes": {
-    "MTG": 422,
-    "INFO": 18,
+    "MTG": 356,
+    "INFO": 6,
     "TOUR": 82,
-    "SMNR": 10,
-    "WRKS": 12,
-    "RCPT": 1,
-    "DISC": 3
+    "WRKS": 7,
+    "DISC": 7,
+    "SMNR": 1
    },
-   "blockCells": 346,
+   "blockCells": 345,
    "distinctBlockIds": 8,
    "roomsWithBlocks": 56,
-   "classCellsSeenAndDiscarded": 8310,
-   "classBookingsSeenAndDiscarded": 9661,
-   "combinedSectionCells": 1117,
+   "classCellsSeenAndDiscarded": 8311,
+   "classBookingsSeenAndDiscarded": 9662,
+   "combinedSectionCells": 1114,
    "invalidValue": 0,
    "noGrid": 0
   },
@@ -42,18 +41,18 @@
   "eventIdNote": "eventId is the parenthesised 9-digit reservation id for an event and the ROOM BLOCK number for a block. They are different id spaces."
  },
  "_analysis": {
-  "week": "11/16/2026",
-  "weekStart": "2026-11-16",
-  "weekEnd": "2026-11-22",
+  "week": "11/30/2026",
+  "weekStart": "2026-11-30",
+  "weekEnd": "2026-12-06",
   "activeSessions": [
    1,
    2
   ],
   "landInFreeWindow": {
-   "events": "544/548",
-   "blocks": "342/346",
-   "eventsSessionScoped": "546/548",
-   "blocksSessionScoped": "346/346"
+   "events": "456/459",
+   "blocks": "341/345",
+   "eventsSessionScoped": "457/459",
+   "blocksSessionScoped": "345/345"
   },
   "windows": [
    {
@@ -69,14 +68,14 @@
     "to": 1320,
     "windowMinutes": 637500,
     "freeMinutes": 588230,
-    "blockMinutesInWindow": 60795,
-    "eventMinutesInWindow": 20140,
-    "blockMinutesInsideFreeGaps": 60435,
-    "eventMinutesInsideFreeGaps": 20050,
-    "blockPctOfFree": 10.34,
-    "eventPctOfFree": 3.42,
-    "blockPctOfFreeStrict": 10.27,
-    "eventPctOfFreeStrict": 3.41
+    "blockMinutesInWindow": 61695,
+    "eventMinutesInWindow": 12859,
+    "blockMinutesInsideFreeGaps": 60975,
+    "eventMinutesInsideFreeGaps": 12854,
+    "blockPctOfFree": 10.49,
+    "eventPctOfFree": 2.19,
+    "blockPctOfFreeStrict": 10.37,
+    "eventPctOfFreeStrict": 2.19
    },
    {
     "name": "Saturday 8am-10pm",
@@ -88,13 +87,13 @@
     "windowMinutes": 357000,
     "freeMinutes": 356580,
     "blockMinutesInWindow": 31920,
-    "eventMinutesInWindow": 6240,
+    "eventMinutesInWindow": 4950,
     "blockMinutesInsideFreeGaps": 31920,
-    "eventMinutesInsideFreeGaps": 6240,
+    "eventMinutesInsideFreeGaps": 4950,
     "blockPctOfFree": 8.95,
-    "eventPctOfFree": 1.75,
+    "eventPctOfFree": 1.39,
     "blockPctOfFreeStrict": 8.95,
-    "eventPctOfFreeStrict": 1.75
+    "eventPctOfFreeStrict": 1.39
    }
   ],
   "definitions": "landInFreeWindow counts an occurrence as landing in free time when NO busy row in rooms-<term>.json overlaps it on that weekday, using every session. The *SessionScoped pair repeats that against only the sessions meeting this week. blockPctOfFree divides all block minutes inside the window by the free room-minutes in it; *Strict counts only block minutes that fall inside a free gap."
@@ -104,24 +103,33 @@
   "AA0108": [
    {
     "kind": "event",
-    "day": 2,
-    "start": 1065,
-    "end": 1155,
+    "day": 6,
+    "start": 450,
+    "end": 810,
     "type": "MTG",
-    "eventId": "000652994"
+    "eventId": "000658186"
    }
   ],
   "AA0210": [],
   "AA0211": [],
-  "AA0246": [],
+  "AA0246": [
+   {
+    "kind": "event",
+    "day": 6,
+    "start": 450,
+    "end": 810,
+    "type": "MTG",
+    "eventId": "000658186"
+   }
+  ],
   "AA0247": [
    {
     "kind": "event",
-    "day": 3,
-    "start": 1110,
-    "end": 1260,
+    "day": 6,
+    "start": 450,
+    "end": 810,
     "type": "MTG",
-    "eventId": "000657304"
+    "eventId": "000658186"
    }
   ],
   "AE0100": [
@@ -136,22 +144,6 @@
   ],
   "AE0103": [],
   "AE0104": [
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1095,
-    "end": 1260,
-    "type": "MTG",
-    "eventId": "000659610"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1080,
-    "end": 1260,
-    "type": "MTG",
-    "eventId": "000659610"
-   },
    {
     "kind": "event",
     "day": 4,
@@ -226,11 +218,11 @@
   "AS0210": [
    {
     "kind": "event",
-    "day": 2,
-    "start": 990,
-    "end": 1170,
+    "day": 4,
+    "start": 1170,
+    "end": 1230,
     "type": "MTG",
-    "eventId": "000660268"
+    "eventId": "000653363"
    }
   ],
   "BE0120": [
@@ -240,7 +232,7 @@
     "start": 895,
     "end": 1020,
     "type": "INFO",
-    "eventId": "000652795"
+    "eventId": "000652796"
    }
   ],
   "BE0128": [
@@ -378,32 +370,7 @@
     "eventId": "000653905"
    }
   ],
-  "BE0144": [
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 480,
-    "end": 535,
-    "type": "MTG",
-    "eventId": "000644426"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1080,
-    "end": 1170,
-    "type": "INFO",
-    "eventId": "000656991"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 480,
-    "end": 535,
-    "type": "MTG",
-    "eventId": "000644419"
-   }
-  ],
+  "BE0144": [],
   "BE0148": [],
   "BE0180": [],
   "BE0184": [],
@@ -476,14 +443,6 @@
    },
    {
     "kind": "event",
-    "day": 3,
-    "start": 765,
-    "end": 885,
-    "type": "SMNR",
-    "eventId": "000660369"
-   },
-   {
-    "kind": "event",
     "day": 5,
     "start": 660,
     "end": 720,
@@ -507,22 +466,6 @@
     "end": 660,
     "type": "MTG",
     "eventId": "000656266"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 780,
-    "end": 900,
-    "type": "SMNR",
-    "eventId": "000658826"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 575,
-    "end": 750,
-    "type": "SMNR",
-    "eventId": "000660211"
    }
   ],
   "BI0684": [],
@@ -548,28 +491,10 @@
     "eventId": "000652658"
    }
   ],
-  "BO0124": [
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 900,
-    "end": 960,
-    "type": "MTG",
-    "eventId": "000660255"
-   }
-  ],
+  "BO0124": [],
   "BO0128": [],
   "BO0311": [],
-  "BO0313": [
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 760,
-    "end": 960,
-    "type": "MTG",
-    "eventId": "000659487"
-   }
-  ],
+  "BO0313": [],
   "BO0314": [],
   "BO0316": [],
   "BO0317": [],
@@ -578,26 +503,18 @@
    {
     "kind": "event",
     "day": 2,
-    "start": 1110,
-    "end": 1200,
+    "start": 1080,
+    "end": 1140,
     "type": "MTG",
-    "eventId": "000644426"
+    "eventId": "000654085"
    },
    {
     "kind": "event",
     "day": 3,
-    "start": 1080,
-    "end": 1200,
+    "start": 1050,
+    "end": 1170,
     "type": "MTG",
-    "eventId": "000667248"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1040,
-    "end": 1120,
-    "type": "MTG",
-    "eventId": "000644340"
+    "eventId": "000667245"
    }
   ],
   "CH0015": [],
@@ -655,22 +572,6 @@
     "end": 1110,
     "type": "MTG",
     "eventId": "000656946"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1005,
-    "end": 1080,
-    "type": "MTG",
-    "eventId": "000660252"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 970,
-    "end": 1025,
-    "type": "MTG",
-    "eventId": "000655520"
    }
   ],
   "CL0102": [
@@ -681,6 +582,14 @@
     "end": 745,
     "type": "MTG",
     "eventId": "000657231"
+   },
+   {
+    "kind": "event",
+    "day": 1,
+    "start": 825,
+    "end": 885,
+    "type": "MTG",
+    "eventId": "000667806"
    },
    {
     "kind": "event",
@@ -768,14 +677,6 @@
    {
     "kind": "event",
     "day": 2,
-    "start": 840,
-    "end": 900,
-    "type": "MTG",
-    "eventId": "000659909"
-   },
-   {
-    "kind": "event",
-    "day": 2,
     "start": 1110,
     "end": 1170,
     "type": "MTG",
@@ -837,16 +738,7 @@
     "eventId": "000652308"
    }
   ],
-  "CM0100": [
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1050,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000659436"
-   }
-  ],
+  "CM0100": [],
   "CM0107": [],
   "CM0193": [
    {
@@ -874,7 +766,24 @@
     "eventId": "000657121"
    }
   ],
-  "CM0200": [],
+  "CM0200": [
+   {
+    "kind": "event",
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
+    "type": "MTG",
+    "eventId": "000644316"
+   },
+   {
+    "kind": "event",
+    "day": 3,
+    "start": 480,
+    "end": 535,
+    "type": "MTG",
+    "eventId": "000644316"
+   }
+  ],
   "CM0207": [
    {
     "kind": "event",
@@ -888,16 +797,42 @@
   "CM0227": [],
   "CM0293": [],
   "CM0307": [],
-  "CM0393": [],
-  "CZ0140": [],
+  "CM0393": [
+   {
+    "kind": "event",
+    "day": 1,
+    "start": 870,
+    "end": 960,
+    "type": "MTG",
+    "eventId": "000656711"
+   },
+   {
+    "kind": "event",
+    "day": 3,
+    "start": 750,
+    "end": 810,
+    "type": "MTG",
+    "eventId": "000667984"
+   }
+  ],
+  "CZ0140": [
+   {
+    "kind": "event",
+    "day": 2,
+    "start": 955,
+    "end": 1035,
+    "type": "MTG",
+    "eventId": "000658124"
+   }
+  ],
   "CZ0150": [
    {
     "kind": "event",
-    "day": 5,
-    "start": 830,
-    "end": 930,
-    "type": "INFO",
-    "eventId": "000659969"
+    "day": 1,
+    "start": 1110,
+    "end": 1170,
+    "type": "MTG",
+    "eventId": "000660453"
    }
   ],
   "CZ0160": [
@@ -990,25 +925,25 @@
     "kind": "event",
     "day": 2,
     "start": 720,
-    "end": 765,
-    "type": "INFO",
-    "eventId": "000653342"
+    "end": 780,
+    "type": "MTG",
+    "eventId": "000659909"
    },
    {
     "kind": "event",
     "day": 3,
-    "start": 810,
-    "end": 870,
+    "start": 780,
+    "end": 840,
     "type": "MTG",
-    "eventId": "000654059"
+    "eventId": "000660357"
    },
    {
     "kind": "event",
-    "day": 4,
-    "start": 720,
-    "end": 780,
-    "type": "SMNR",
-    "eventId": "000656079"
+    "day": 5,
+    "start": 780,
+    "end": 840,
+    "type": "MTG",
+    "eventId": "000660358"
    }
   ],
   "DB0024": [],
@@ -1036,14 +971,6 @@
     "end": 680,
     "type": "TOUR",
     "eventId": "000652112"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1050,
-    "end": 1110,
-    "type": "MTG",
-    "eventId": "000660404"
    }
   ],
   "DB0030": [
@@ -1072,14 +999,6 @@
     "end": 765,
     "type": "MTG",
     "eventId": "000652910"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 540,
-    "end": 750,
-    "type": "MTG",
-    "eventId": "000667524"
    },
    {
     "kind": "event",
@@ -1170,7 +1089,16 @@
    }
   ],
   "DB0070": [],
-  "DB0080": [],
+  "DB0080": [
+   {
+    "kind": "event",
+    "day": 4,
+    "start": 1005,
+    "end": 1080,
+    "type": "WRKS",
+    "eventId": "000667885"
+   }
+  ],
   "DB0140": [],
   "DB0150": [],
   "DB1080": [],
@@ -1203,6 +1131,14 @@
     "end": 745,
     "type": "MTG",
     "eventId": "000655528"
+   },
+   {
+    "kind": "event",
+    "day": 3,
+    "start": 1080,
+    "end": 1200,
+    "type": "MTG",
+    "eventId": "000659965"
    },
    {
     "kind": "event",
@@ -1247,22 +1183,6 @@
     "end": 765,
     "type": "INFO",
     "eventId": "000653468"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 960,
-    "end": 1050,
-    "type": "MTG",
-    "eventId": "000659901"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 900,
-    "end": 960,
-    "type": "MTG",
-    "eventId": "000659909"
    }
   ],
   "DE0209": [],
@@ -1275,46 +1195,6 @@
     "end": 660,
     "type": "MTG",
     "eventId": "000652287"
-   },
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 720,
-    "end": 765,
-    "type": "INFO",
-    "eventId": "000653393"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1050,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000653868"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 960,
-    "end": 1020,
-    "type": "RCPT",
-    "eventId": "000667212"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 480,
-    "end": 560,
-    "type": "MTG",
-    "eventId": "000659487"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 480,
-    "end": 560,
-    "type": "MTG",
-    "eventId": "000659487"
    }
   ],
   "DE0238": [],
@@ -1356,19 +1236,19 @@
    },
    {
     "kind": "event",
+    "day": 2,
+    "start": 960,
+    "end": 1080,
+    "type": "MTG",
+    "eventId": "000667650"
+   },
+   {
+    "kind": "event",
     "day": 4,
     "start": 1050,
     "end": 1110,
     "type": "MTG",
     "eventId": "000652824"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 720,
-    "end": 1080,
-    "type": "MTG",
-    "eventId": "000654136"
    }
   ],
   "DE0262": [],
@@ -1392,68 +1272,10 @@
     "end": 1200,
     "type": "MTG",
     "eventId": "000655526"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1120,
-    "end": 1300,
-    "type": "MTG",
-    "eventId": "000660354"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 1080,
-    "end": 1320,
-    "type": "MTG",
-    "eventId": "000656880"
-   },
-   {
-    "kind": "event",
-    "day": 6,
-    "start": 420,
-    "end": 1140,
-    "type": "MTG",
-    "eventId": "000656880"
    }
   ],
-  "DL0264": [
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 1080,
-    "end": 1320,
-    "type": "MTG",
-    "eventId": "000656880"
-   },
-   {
-    "kind": "event",
-    "day": 6,
-    "start": 420,
-    "end": 1140,
-    "type": "MTG",
-    "eventId": "000656880"
-   }
-  ],
-  "DL0266": [
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 1080,
-    "end": 1320,
-    "type": "MTG",
-    "eventId": "000656880"
-   },
-   {
-    "kind": "event",
-    "day": 6,
-    "start": 420,
-    "end": 1140,
-    "type": "MTG",
-    "eventId": "000656880"
-   }
-  ],
+  "DL0264": [],
+  "DL0266": [],
   "DL0280": [],
   "DL0305": [
    {
@@ -1558,46 +1380,12 @@
     "eventId": "000653503"
    }
   ],
-  "EA0160": [
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1110,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000644426"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1125,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000651770"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1080,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000652095"
-   }
-  ],
+  "EA0160": [],
   "EA0170": [],
   "EA0275": [],
   "EA0285": [],
   "EA0295": [],
-  "EC0014": [
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 1035,
-    "end": 1140,
-    "type": "WRKS",
-    "eventId": "000654817"
-   }
-  ],
+  "EC0014": [],
   "EC0015": [],
   "EC0017": [],
   "EC0018": [],
@@ -2809,6 +2597,14 @@
     "eventId": "38763"
    },
    {
+    "kind": "event",
+    "day": 4,
+    "start": 840,
+    "end": 960,
+    "type": "MTG",
+    "eventId": "000659909"
+   },
+   {
     "kind": "block",
     "day": 4,
     "start": 1050,
@@ -3147,14 +2943,6 @@
     "end": 1380,
     "type": null,
     "eventId": "38764"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 660,
-    "end": 720,
-    "type": "MTG",
-    "eventId": "000659909"
    },
    {
     "kind": "block",
@@ -3903,6 +3691,14 @@
     "eventId": "33544"
    },
    {
+    "kind": "event",
+    "day": 3,
+    "start": 550,
+    "end": 605,
+    "type": "MTG",
+    "eventId": "000655522"
+   },
+   {
     "kind": "block",
     "day": 3,
     "start": 1050,
@@ -3930,6 +3726,14 @@
   "FL1000": [
    {
     "kind": "event",
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
+    "type": "MTG",
+    "eventId": "000644316"
+   },
+   {
+    "kind": "event",
     "day": 3,
     "start": 1050,
     "end": 1110,
@@ -3940,77 +3744,37 @@
   "FL2020": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 1040,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000644864"
-   },
-   {
-    "kind": "event",
     "day": 2,
-    "start": 960,
-    "end": 1200,
+    "start": 1110,
+    "end": 1230,
     "type": "MTG",
-    "eventId": "000658602"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1020,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000644864"
+    "eventId": "000655581"
    },
    {
     "kind": "event",
     "day": 4,
-    "start": 960,
-    "end": 1050,
-    "type": "INFO",
-    "eventId": "000655175"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1065,
-    "end": 1200,
+    "start": 1035,
+    "end": 1110,
     "type": "MTG",
-    "eventId": "000657965"
+    "eventId": "000658516"
    }
   ],
   "FL2040": [
    {
     "kind": "event",
     "day": 1,
-    "start": 1040,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000644864"
+    "start": 990,
+    "end": 1140,
+    "type": "WRKS",
+    "eventId": "000659881"
    },
    {
     "kind": "event",
     "day": 2,
-    "start": 1110,
-    "end": 1200,
+    "start": 1080,
+    "end": 1140,
     "type": "MTG",
-    "eventId": "000653470"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1050,
-    "end": 1110,
-    "type": "MTG",
-    "eventId": "000656954"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1120,
-    "end": 1200,
-    "type": "WRKS",
-    "eventId": "000658003"
+    "eventId": "000657702"
    }
   ],
   "FL2100": [
@@ -4025,10 +3789,10 @@
    {
     "kind": "event",
     "day": 1,
-    "start": 1040,
-    "end": 1200,
+    "start": 930,
+    "end": 1050,
     "type": "MTG",
-    "eventId": "000644864"
+    "eventId": "000652903"
    },
    {
     "kind": "event",
@@ -4037,14 +3801,6 @@
     "end": 1290,
     "type": "MTG",
     "eventId": "000652904"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 480,
-    "end": 600,
-    "type": "MTG",
-    "eventId": "000659115"
    },
    {
     "kind": "event",
@@ -4073,10 +3829,10 @@
    {
     "kind": "event",
     "day": 4,
-    "start": 1050,
-    "end": 1170,
+    "start": 1080,
+    "end": 1200,
     "type": "MTG",
-    "eventId": "000660370"
+    "eventId": "000660384"
    },
    {
     "kind": "event",
@@ -4085,14 +3841,6 @@
     "end": 600,
     "type": "MTG",
     "eventId": "000652905"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 990,
-    "end": 1050,
-    "type": "MTG",
-    "eventId": "000667638"
    }
   ],
   "FL2110": [
@@ -4111,14 +3859,6 @@
     "end": 960,
     "type": "MTG",
     "eventId": "000657081"
-   },
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 1040,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000644864"
    },
    {
     "kind": "event",
@@ -4193,11 +3933,19 @@
   "HH0042": [
    {
     "kind": "event",
-    "day": 2,
-    "start": 1035,
-    "end": 1110,
-    "type": "SMNR",
-    "eventId": "000658756"
+    "day": 1,
+    "start": 1140,
+    "end": 1200,
+    "type": "MTG",
+    "eventId": "000660235"
+   },
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 1020,
+    "end": 1080,
+    "type": "MTG",
+    "eventId": "000659909"
    }
   ],
   "HH0045": [
@@ -4218,22 +3966,6 @@
     "end": 720,
     "type": "TOUR",
     "eventId": "000651917"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1080,
-    "end": 1200,
-    "type": "WRKS",
-    "eventId": "000658695"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1080,
-    "end": 1200,
-    "type": "WRKS",
-    "eventId": "000658695"
    }
   ],
   "HH0050": [
@@ -4252,14 +3984,6 @@
     "end": 960,
     "type": "TOUR",
     "eventId": "000652084"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1020,
-    "end": 1080,
-    "type": "MTG",
-    "eventId": "000659909"
    }
   ],
   "HH0056": [],
@@ -4297,10 +4021,10 @@
    {
     "kind": "event",
     "day": 1,
-    "start": 780,
-    "end": 840,
+    "start": 540,
+    "end": 600,
     "type": "MTG",
-    "eventId": "000660185"
+    "eventId": "000659909"
    },
    {
     "kind": "event",
@@ -4309,14 +4033,6 @@
     "end": 1140,
     "type": "MTG",
     "eventId": "000653156"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1050,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000655252"
    },
    {
     "kind": "event",
@@ -4332,26 +4048,18 @@
    {
     "kind": "event",
     "day": 2,
-    "start": 990,
-    "end": 1230,
-    "type": "DISC",
-    "eventId": "000655511"
+    "start": 1120,
+    "end": 1180,
+    "type": "MTG",
+    "eventId": "000644316"
    },
    {
     "kind": "event",
     "day": 3,
-    "start": 990,
-    "end": 1230,
-    "type": "MTG",
-    "eventId": "000652759"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1040,
-    "end": 1120,
-    "type": "MTG",
-    "eventId": "000644340"
+    "start": 1110,
+    "end": 1320,
+    "type": "DISC",
+    "eventId": "000651884"
    }
   ],
   "HH0186": [
@@ -4362,30 +4070,6 @@
     "end": 880,
     "type": "MTG",
     "eventId": "000654407"
-   },
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 900,
-    "end": 960,
-    "type": "MTG",
-    "eventId": "000659909"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1110,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000653371"
-   },
-   {
-    "kind": "event",
-    "day": 6,
-    "start": 540,
-    "end": 1020,
-    "type": "MTG",
-    "eventId": "000667228"
    }
   ],
   "HH0251": [],
@@ -4491,18 +4175,18 @@
    {
     "kind": "block",
     "day": 1,
-    "start": 1110,
+    "start": 1080,
     "end": 1380,
     "type": null,
     "eventId": "38774"
    },
    {
-    "kind": "event",
+    "kind": "block",
     "day": 2,
-    "start": 1110,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000644426"
+    "start": 1080,
+    "end": 1380,
+    "type": null,
+    "eventId": "38774"
    },
    {
     "kind": "block",
@@ -4563,14 +4247,6 @@
     "eventId": "38774"
    },
    {
-    "kind": "event",
-    "day": 3,
-    "start": 760,
-    "end": 815,
-    "type": "MTG",
-    "eventId": "000657223"
-   },
-   {
     "kind": "block",
     "day": 3,
     "start": 1050,
@@ -4614,14 +4290,6 @@
    },
    {
     "kind": "event",
-    "day": 1,
-    "start": 1140,
-    "end": 1210,
-    "type": "MTG",
-    "eventId": "000644408"
-   },
-   {
-    "kind": "event",
     "day": 2,
     "start": 390,
     "end": 450,
@@ -4631,39 +4299,23 @@
    {
     "kind": "event",
     "day": 2,
-    "start": 1050,
-    "end": 1105,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000644341"
-   },
-   {
-    "kind": "block",
-    "day": 2,
-    "start": 1140,
-    "end": 1380,
-    "type": null,
-    "eventId": "38774"
+    "eventId": "000644316"
    },
    {
     "kind": "block",
     "day": 3,
-    "start": 1140,
+    "start": 1050,
     "end": 1380,
     "type": null,
     "eventId": "38774"
    },
    {
-    "kind": "event",
-    "day": 4,
-    "start": 1040,
-    "end": 1120,
-    "type": "MTG",
-    "eventId": "000644340"
-   },
-   {
     "kind": "block",
     "day": 4,
-    "start": 1140,
+    "start": 1050,
     "end": 1380,
     "type": null,
     "eventId": "38774"
@@ -4671,7 +4323,7 @@
    {
     "kind": "block",
     "day": 5,
-    "start": 1140,
+    "start": 1050,
     "end": 1380,
     "type": null,
     "eventId": "38774"
@@ -4701,25 +4353,9 @@
     "end": 600,
     "type": "MTG",
     "eventId": "000657359"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 900,
-    "end": 990,
-    "type": "MTG",
-    "eventId": "000657061"
    }
   ],
   "HI0324": [
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 1140,
-    "end": 1210,
-    "type": "MTG",
-    "eventId": "000644408"
-   },
    {
     "kind": "event",
     "day": 2,
@@ -4731,18 +4367,10 @@
    {
     "kind": "event",
     "day": 3,
-    "start": 1050,
-    "end": 1140,
+    "start": 1110,
+    "end": 1230,
     "type": "MTG",
-    "eventId": "000657078"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1040,
-    "end": 1120,
-    "type": "MTG",
-    "eventId": "000644340"
+    "eventId": "000660148"
    },
    {
     "kind": "event",
@@ -4764,14 +4392,6 @@
     "eventId": "38761"
    },
    {
-    "kind": "event",
-    "day": 1,
-    "start": 1140,
-    "end": 1210,
-    "type": "MTG",
-    "eventId": "000644408"
-   },
-   {
     "kind": "block",
     "day": 1,
     "start": 1230,
@@ -4782,18 +4402,18 @@
    {
     "kind": "event",
     "day": 2,
-    "start": 1050,
-    "end": 1105,
+    "start": 960,
+    "end": 1020,
     "type": "MTG",
-    "eventId": "000644341"
+    "eventId": "000659243"
    },
    {
     "kind": "event",
     "day": 2,
-    "start": 1140,
-    "end": 1210,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000644410"
+    "eventId": "000644316"
    },
    {
     "kind": "block",
@@ -4804,28 +4424,12 @@
     "eventId": "38761"
    },
    {
-    "kind": "event",
-    "day": 3,
-    "start": 1110,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000654022"
-   },
-   {
     "kind": "block",
     "day": 3,
     "start": 1230,
     "end": 1380,
     "type": null,
     "eventId": "38761"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1040,
-    "end": 1120,
-    "type": "MTG",
-    "eventId": "000644340"
    },
    {
     "kind": "block",
@@ -4863,29 +4467,21 @@
    },
    {
     "kind": "event",
-    "day": 3,
-    "start": 1140,
-    "end": 1260,
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000654882"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1110,
-    "end": 1165,
-    "type": "MTG",
-    "eventId": "000644419"
+    "eventId": "000644316"
    }
   ],
   "JE0040": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 690,
-    "end": 750,
-    "type": "MTG",
-    "eventId": "000657216"
+    "day": 4,
+    "start": 1145,
+    "end": 1205,
+    "type": "DISC",
+    "eventId": "000658609"
    }
   ],
   "JE0050": [
@@ -4918,11 +4514,19 @@
   "JE0136": [
    {
     "kind": "event",
+    "day": 4,
+    "start": 970,
+    "end": 1225,
+    "type": "DISC",
+    "eventId": "000658609"
+   },
+   {
+    "kind": "event",
     "day": 5,
-    "start": 765,
-    "end": 855,
-    "type": "INFO",
-    "eventId": "000667229"
+    "start": 780,
+    "end": 900,
+    "type": "MTG",
+    "eventId": "000652009"
    }
   ],
   "JE0140": [
@@ -4936,37 +4540,37 @@
    },
    {
     "kind": "event",
-    "day": 3,
-    "start": 780,
-    "end": 840,
-    "type": "MTG",
-    "eventId": "000660359"
-   },
-   {
-    "kind": "event",
     "day": 4,
     "start": 780,
     "end": 840,
     "type": "MTG",
     "eventId": "000653441"
+   },
+   {
+    "kind": "event",
+    "day": 4,
+    "start": 1050,
+    "end": 1230,
+    "type": "DISC",
+    "eventId": "000658609"
    }
   ],
   "JE0155": [
    {
     "kind": "event",
     "day": 2,
-    "start": 960,
-    "end": 1050,
-    "type": "INFO",
-    "eventId": "000653629"
+    "start": 1120,
+    "end": 1180,
+    "type": "MTG",
+    "eventId": "000644316"
    },
    {
     "kind": "event",
-    "day": 2,
-    "start": 1080,
-    "end": 1185,
-    "type": "MTG",
-    "eventId": "000652735"
+    "day": 4,
+    "start": 1040,
+    "end": 1235,
+    "type": "SMNR",
+    "eventId": "000657007"
    }
   ],
   "JE0160": [
@@ -4987,14 +4591,6 @@
     "end": 605,
     "type": "MTG",
     "eventId": "000652866"
-   },
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 620,
-    "end": 885,
-    "type": "MTG",
-    "eventId": "000656824"
    },
    {
     "kind": "event",
@@ -5029,6 +4625,14 @@
     "end": 750,
     "type": "MTG",
     "eventId": "000655526"
+   },
+   {
+    "kind": "event",
+    "day": 6,
+    "start": 900,
+    "end": 1080,
+    "type": "DISC",
+    "eventId": "000659696"
    }
   ],
   "JR0100D": [],
@@ -5141,11 +4745,19 @@
   "JR0300": [
    {
     "kind": "event",
-    "day": 4,
-    "start": 1040,
-    "end": 1120,
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000644340"
+    "eventId": "000644316"
+   },
+   {
+    "kind": "event",
+    "day": 4,
+    "start": 1080,
+    "end": 1260,
+    "type": "MTG",
+    "eventId": "000659893"
    }
   ],
   "JR0304": [],
@@ -5157,40 +4769,24 @@
     "end": 890,
     "type": "MTG",
     "eventId": "000652895"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 965,
-    "end": 1140,
-    "type": "MTG",
-    "eventId": "000660149"
    }
   ],
   "JR0360": [
    {
     "kind": "event",
     "day": 2,
-    "start": 1050,
-    "end": 1105,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000644341"
+    "eventId": "000644316"
    },
    {
     "kind": "event",
     "day": 4,
-    "start": 1110,
-    "end": 1260,
+    "start": 1080,
+    "end": 1230,
     "type": "MTG",
-    "eventId": "000660263"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 900,
-    "end": 1260,
-    "type": "MTG",
-    "eventId": "000660114"
+    "eventId": "000658010"
    }
   ],
   "JR0371": [
@@ -5214,64 +4810,21 @@
    }
   ],
   "JR0387": [],
-  "KH0102": [
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1050,
-    "end": 1155,
-    "type": "MTG",
-    "eventId": "000658176"
-   }
-  ],
+  "KH0102": [],
   "KH0103": [
    {
     "kind": "event",
     "day": 2,
     "start": 1125,
-    "end": 1275,
+    "end": 1260,
     "type": "MTG",
     "eventId": "000652993"
    }
   ],
-  "KH0104": [
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 570,
-    "end": 660,
-    "type": "MTG",
-    "eventId": "000658984"
-   }
-  ],
+  "KH0104": [],
   "KH0112": [],
   "KH0114": [],
-  "KH0116": [
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 720,
-    "end": 780,
-    "type": "MTG",
-    "eventId": "000660055"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 645,
-    "end": 705,
-    "type": "MTG",
-    "eventId": "000658191"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 960,
-    "end": 1020,
-    "type": "MTG",
-    "eventId": "000660055"
-   }
-  ],
+  "KH0116": [],
   "KH0231A": [],
   "KH0244": [],
   "KH0245": [],
@@ -5281,16 +4834,50 @@
   "KN0175": [],
   "KN0176": [],
   "KN0177": [],
-  "KN0190": [],
-  "KN0195": [],
+  "KN0190": [
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 900,
+    "end": 955,
+    "type": "MTG",
+    "eventId": "000659461"
+   },
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 1035,
+    "end": 1095,
+    "type": "MTG",
+    "eventId": "000659461"
+   }
+  ],
+  "KN0195": [
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 855,
+    "end": 1095,
+    "type": "MTG",
+    "eventId": "000659461"
+   }
+  ],
   "KN0250": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 1110,
-    "end": 1230,
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000655165"
+    "eventId": "000644316"
+   },
+   {
+    "kind": "event",
+    "day": 3,
+    "start": 960,
+    "end": 1020,
+    "type": "MTG",
+    "eventId": "000659467"
    }
   ],
   "KN0258": [],
@@ -5448,16 +5035,16 @@
   ],
   "LZ0021": [
    {
-    "kind": "event",
+    "kind": "block",
+    "day": 1,
+    "start": 1050,
+    "end": 1380,
+    "type": null,
+    "eventId": "35693"
+   },
+   {
+    "kind": "block",
     "day": 2,
-    "start": 1110,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000644426"
-   },
-   {
-    "kind": "block",
-    "day": 3,
     "start": 1050,
     "end": 1380,
     "type": null,
@@ -5474,22 +5061,6 @@
    {
     "kind": "block",
     "day": 4,
-    "start": 1050,
-    "end": 1380,
-    "type": null,
-    "eventId": "35693"
-   },
-   {
-    "kind": "block",
-    "day": 4,
-    "start": 1050,
-    "end": 1380,
-    "type": null,
-    "eventId": "35693"
-   },
-   {
-    "kind": "block",
-    "day": 5,
     "start": 1050,
     "end": 1380,
     "type": null,
@@ -5573,37 +5144,45 @@
    },
    {
     "kind": "event",
+    "day": 1,
+    "start": 900,
+    "end": 960,
+    "type": "MTG",
+    "eventId": "000667577"
+   },
+   {
+    "kind": "event",
     "day": 4,
     "start": 630,
     "end": 660,
     "type": "MTG",
     "eventId": "000653181"
+   },
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 870,
+    "end": 960,
+    "type": "MTG",
+    "eventId": "000667981"
    }
   ],
   "ML0100": [
    {
     "kind": "event",
     "day": 2,
-    "start": 1080,
-    "end": 1185,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000652735"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 960,
-    "end": 1020,
-    "type": "WRKS",
-    "eventId": "000650921"
+    "eventId": "000644316"
    },
    {
     "kind": "event",
     "day": 4,
     "start": 1080,
-    "end": 1140,
+    "end": 1230,
     "type": "MTG",
-    "eventId": "000667402"
+    "eventId": "000667403"
    },
    {
     "kind": "event",
@@ -5629,33 +5208,17 @@
     "start": 420,
     "end": 1020,
     "type": "TOUR",
-    "eventId": "000656907"
+    "eventId": "000656908"
    }
   ],
   "ML0125": [
    {
     "kind": "event",
-    "day": 3,
-    "start": 960,
-    "end": 1050,
-    "type": "SMNR",
-    "eventId": "000653372"
-   },
-   {
-    "kind": "event",
     "day": 4,
-    "start": 960,
-    "end": 1050,
-    "type": "SMNR",
-    "eventId": "000653372"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 960,
-    "end": 1050,
-    "type": "SMNR",
-    "eventId": "000653372"
+    "start": 1005,
+    "end": 1110,
+    "type": "MTG",
+    "eventId": "000656725"
    },
    {
     "kind": "event",
@@ -5663,7 +5226,7 @@
     "start": 420,
     "end": 1020,
     "type": "TOUR",
-    "eventId": "000656907"
+    "eventId": "000656908"
    }
   ],
   "ML0129": [
@@ -5673,7 +5236,7 @@
     "start": 420,
     "end": 1020,
     "type": "TOUR",
-    "eventId": "000656907"
+    "eventId": "000656908"
    }
   ],
   "ML0131": [
@@ -5691,7 +5254,7 @@
     "start": 420,
     "end": 1020,
     "type": "TOUR",
-    "eventId": "000656907"
+    "eventId": "000656908"
    }
   ],
   "ML0173": [],
@@ -5724,6 +5287,14 @@
    },
    {
     "kind": "event",
+    "day": 3,
+    "start": 1020,
+    "end": 1080,
+    "type": "MTG",
+    "eventId": "000659909"
+   },
+   {
+    "kind": "event",
     "day": 5,
     "start": 810,
     "end": 960,
@@ -5734,19 +5305,11 @@
   "ML0185": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 860,
-    "end": 940,
-    "type": "MTG",
-    "eventId": "000660308"
-   },
-   {
-    "kind": "event",
     "day": 6,
     "start": 420,
     "end": 1020,
     "type": "TOUR",
-    "eventId": "000656907"
+    "eventId": "000656908"
    }
   ],
   "ML0191": [
@@ -5756,57 +5319,25 @@
     "start": 420,
     "end": 1020,
     "type": "TOUR",
-    "eventId": "000656907"
+    "eventId": "000656908"
    }
   ],
   "MP1000": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 1140,
-    "end": 1210,
-    "type": "MTG",
-    "eventId": "000644408"
-   },
-   {
-    "kind": "event",
     "day": 2,
-    "start": 1140,
-    "end": 1210,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000644410"
+    "eventId": "000644316"
    },
    {
     "kind": "event",
     "day": 3,
     "start": 1040,
-    "end": 1200,
+    "end": 1090,
     "type": "MTG",
-    "eventId": "000653889"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1040,
-    "end": 1120,
-    "type": "MTG",
-    "eventId": "000644340"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1140,
-    "end": 1245,
-    "type": "INFO",
-    "eventId": "000652645"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1260,
-    "end": 1350,
-    "type": "INFO",
-    "eventId": "000659517"
+    "eventId": "000656715"
    }
   ],
   "MP1005": [
@@ -5846,14 +5377,6 @@
    }
   ],
   "MP1015": [
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1110,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000644426"
-   },
    {
     "kind": "event",
     "day": 5,
@@ -6126,19 +5649,19 @@
    },
    {
     "kind": "event",
-    "day": 1,
-    "start": 1110,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000660346"
-   },
-   {
-    "kind": "event",
     "day": 3,
     "start": 540,
     "end": 660,
     "type": "MTG",
     "eventId": "000653634"
+   },
+   {
+    "kind": "event",
+    "day": 4,
+    "start": 1045,
+    "end": 1095,
+    "type": "MTG",
+    "eventId": "000660340"
    }
   ],
   "MP2017": [
@@ -6183,7 +5706,24 @@
     "eventId": "000658803"
    }
   ],
-  "MP2019": [],
+  "MP2019": [
+   {
+    "kind": "event",
+    "day": 1,
+    "start": 900,
+    "end": 1020,
+    "type": "MTG",
+    "eventId": "000667879"
+   },
+   {
+    "kind": "event",
+    "day": 3,
+    "start": 1080,
+    "end": 1200,
+    "type": "MTG",
+    "eventId": "000653654"
+   }
+  ],
   "OR0110": [
    {
     "kind": "event",
@@ -6208,6 +5748,14 @@
     "end": 960,
     "type": "TOUR",
     "eventId": "000652084"
+   },
+   {
+    "kind": "event",
+    "day": 1,
+    "start": 1090,
+    "end": 1260,
+    "type": "MTG",
+    "eventId": "000660464"
    },
    {
     "kind": "event",
@@ -6253,11 +5801,11 @@
   "PA0010": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 900,
-    "end": 990,
+    "day": 5,
+    "start": 870,
+    "end": 930,
     "type": "MTG",
-    "eventId": "000659901"
+    "eventId": "000657216"
    }
   ],
   "PA0020": [
@@ -6268,14 +5816,6 @@
     "end": 1230,
     "type": "MTG",
     "eventId": "000651970"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 760,
-    "end": 835,
-    "type": "MTG",
-    "eventId": "000656635"
    }
   ],
   "PA0040": [],
@@ -6305,9 +5845,9 @@
     "kind": "event",
     "day": 1,
     "start": 1170,
-    "end": 1275,
+    "end": 1260,
     "type": "MTG",
-    "eventId": "000660379"
+    "eventId": "000660167"
    },
    {
     "kind": "event",
@@ -6322,10 +5862,10 @@
    {
     "kind": "event",
     "day": 4,
-    "start": 990,
-    "end": 1140,
+    "start": 975,
+    "end": 1065,
     "type": "MTG",
-    "eventId": "000660187"
+    "eventId": "000667539"
    },
    {
     "kind": "event",
@@ -6339,35 +5879,27 @@
   "PEA0110": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 630,
-    "end": 810,
+    "day": 3,
+    "start": 575,
+    "end": 655,
     "type": "MTG",
-    "eventId": "000659908"
-   },
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 960,
-    "end": 1020,
-    "type": "MTG",
-    "eventId": "000660157"
+    "eventId": "000660630"
    },
    {
     "kind": "event",
     "day": 3,
-    "start": 540,
-    "end": 960,
+    "start": 765,
+    "end": 845,
     "type": "MTG",
-    "eventId": "000660174"
+    "eventId": "000660630"
    },
    {
     "kind": "event",
-    "day": 5,
-    "start": 600,
-    "end": 720,
+    "day": 3,
+    "start": 1110,
+    "end": 1170,
     "type": "MTG",
-    "eventId": "000659694"
+    "eventId": "000652698"
    }
   ],
   "PEA0111": [
@@ -6412,16 +5944,40 @@
     "end": 720,
     "type": "MTG",
     "eventId": "000657868"
+   },
+   {
+    "kind": "event",
+    "day": 2,
+    "start": 480,
+    "end": 560,
+    "type": "MTG",
+    "eventId": "000660630"
+   },
+   {
+    "kind": "event",
+    "day": 3,
+    "start": 660,
+    "end": 705,
+    "type": "MTG",
+    "eventId": "000655211"
+   },
+   {
+    "kind": "event",
+    "day": 4,
+    "start": 480,
+    "end": 560,
+    "type": "MTG",
+    "eventId": "000660630"
    }
   ],
   "PEA0145": [
    {
     "kind": "event",
-    "day": 2,
-    "start": 510,
-    "end": 675,
+    "day": 1,
+    "start": 420,
+    "end": 510,
     "type": "MTG",
-    "eventId": "000657350"
+    "eventId": "000656708"
    },
    {
     "kind": "event",
@@ -6433,11 +5989,11 @@
    },
    {
     "kind": "event",
-    "day": 3,
-    "start": 870,
-    "end": 930,
+    "day": 4,
+    "start": 885,
+    "end": 975,
     "type": "MTG",
-    "eventId": "000652635"
+    "eventId": "000659098"
    },
    {
     "kind": "event",
@@ -6450,44 +6006,34 @@
   ],
   "PEA0151": [],
   "PEA0476": [],
-  "PO0150": [
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 1020,
-    "end": 1170,
-    "type": "WRKS",
-    "eventId": "000653352"
-   }
-  ],
+  "PO0150": [],
   "PO0160": [
    {
     "kind": "event",
-    "day": 3,
-    "start": 970,
-    "end": 1120,
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000655323"
-   }
-  ],
-  "PO0250": [
+    "eventId": "000644316"
+   },
    {
     "kind": "event",
-    "day": 2,
-    "start": 1065,
-    "end": 1185,
+    "day": 3,
+    "start": 1020,
+    "end": 1140,
     "type": "MTG",
-    "eventId": "000658778"
+    "eventId": "000658506"
    }
   ],
+  "PO0250": [],
   "PO0260": [
    {
     "kind": "event",
-    "day": 5,
-    "start": 480,
-    "end": 605,
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000659487"
+    "eventId": "000644316"
    }
   ],
   "PO0280": [
@@ -6538,119 +6084,97 @@
     "end": 1290,
     "type": "MTG",
     "eventId": "000651365"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 900,
-    "end": 945,
-    "type": "MTG",
-    "eventId": "000659487"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 960,
-    "end": 1260,
-    "type": "MTG",
-    "eventId": "000657357"
    }
   ],
   "PS0006": [
    {
     "kind": "event",
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
+    "type": "MTG",
+    "eventId": "000644316"
+   },
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 1080,
+    "end": 1200,
+    "type": "MTG",
+    "eventId": "000655204"
+   }
+  ],
+  "PS0010": [
+   {
+    "kind": "event",
+    "day": 4,
+    "start": 969,
+    "end": 1089,
+    "type": "MTG",
+    "eventId": "000667649"
+   },
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 960,
+    "end": 1080,
+    "type": "MTG",
+    "eventId": "000667232"
+   }
+  ],
+  "PS0014": [
+   {
+    "kind": "event",
     "day": 1,
-    "start": 965,
-    "end": 1050,
+    "start": 755,
+    "end": 765,
     "type": "MTG",
-    "eventId": "000652979"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 950,
-    "end": 1040,
-    "type": "MTG",
-    "eventId": "000652979"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1050,
-    "end": 1105,
-    "type": "MTG",
-    "eventId": "000644341"
+    "eventId": "000667709"
    },
    {
     "kind": "event",
     "day": 3,
-    "start": 1050,
-    "end": 1170,
+    "start": 760,
+    "end": 765,
     "type": "MTG",
-    "eventId": "000644708"
+    "eventId": "000667709"
    },
    {
     "kind": "event",
     "day": 4,
-    "start": 1110,
-    "end": 1165,
+    "start": 960,
+    "end": 1080,
     "type": "MTG",
-    "eventId": "000644419"
+    "eventId": "000660316"
+   },
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 760,
+    "end": 765,
+    "type": "MTG",
+    "eventId": "000667852"
    }
   ],
-  "PS0010": [],
-  "PS0014": [],
   "PS0035": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 900,
+    "day": 2,
+    "start": 930,
     "end": 1050,
     "type": "MTG",
-    "eventId": "000651066"
+    "eventId": "000654061"
    },
    {
     "kind": "event",
-    "day": 2,
+    "day": 5,
     "start": 900,
     "end": 1020,
-    "type": "MTG",
-    "eventId": "000658696"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 990,
-    "end": 1080,
-    "type": "MTG",
-    "eventId": "000652841"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 735,
-    "end": 825,
-    "type": "INFO",
-    "eventId": "000655224"
+    "type": "DISC",
+    "eventId": "000657331"
    }
   ],
   "PS0115": [
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 1080,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000658993"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 630,
-    "end": 690,
-    "type": "MTG",
-    "eventId": "000667545"
-   },
    {
     "kind": "event",
     "day": 3,
@@ -6670,14 +6194,6 @@
    {
     "kind": "event",
     "day": 4,
-    "start": 510,
-    "end": 630,
-    "type": "MTG",
-    "eventId": "000659527"
-   },
-   {
-    "kind": "event",
-    "day": 4,
     "start": 960,
     "end": 1020,
     "type": "MTG",
@@ -6690,24 +6206,24 @@
     "end": 810,
     "type": "MTG",
     "eventId": "000654099"
+   },
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 960,
+    "end": 1020,
+    "type": "MTG",
+    "eventId": "000659742"
    }
   ],
   "PS0217": [
    {
     "kind": "event",
     "day": 1,
-    "start": 1080,
-    "end": 1170,
+    "start": 840,
+    "end": 960,
     "type": "MTG",
-    "eventId": "000658286"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 750,
-    "end": 780,
-    "type": "MTG",
-    "eventId": "000667086"
+    "eventId": "000659482"
    },
    {
     "kind": "event",
@@ -6720,10 +6236,10 @@
    {
     "kind": "event",
     "day": 4,
-    "start": 750,
-    "end": 840,
+    "start": 810,
+    "end": 930,
     "type": "MTG",
-    "eventId": "000659411"
+    "eventId": "000657670"
    },
    {
     "kind": "event",
@@ -6770,6 +6286,14 @@
    {
     "kind": "event",
     "day": 2,
+    "start": 960,
+    "end": 1080,
+    "type": "MTG",
+    "eventId": "000660314"
+   },
+   {
+    "kind": "event",
+    "day": 2,
     "start": 1230,
     "end": 1290,
     "type": "MTG",
@@ -6787,14 +6311,6 @@
   "RA0059": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 1140,
-    "end": 1210,
-    "type": "MTG",
-    "eventId": "000644408"
-   },
-   {
-    "kind": "event",
     "day": 2,
     "start": 970,
     "end": 1025,
@@ -6803,19 +6319,19 @@
    },
    {
     "kind": "event",
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
+    "type": "MTG",
+    "eventId": "000644316"
+   },
+   {
+    "kind": "event",
     "day": 3,
     "start": 1040,
     "end": 1100,
     "type": "MTG",
     "eventId": "000653888"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1040,
-    "end": 1120,
-    "type": "MTG",
-    "eventId": "000644340"
    }
   ],
   "RA0100": [
@@ -6942,19 +6458,11 @@
   "SB0205": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 1155,
-    "end": 1260,
-    "type": "MTG",
-    "eventId": "000660460"
-   },
-   {
-    "kind": "event",
     "day": 2,
     "start": 1080,
-    "end": 1140,
+    "end": 1200,
     "type": "MTG",
-    "eventId": "000657340"
+    "eventId": "000658056"
    },
    {
     "kind": "event",
@@ -7000,22 +6508,6 @@
    }
   ],
   "SB0210": [
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 1110,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000660182"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1140,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000659105"
-   },
    {
     "kind": "event",
     "day": 3,
@@ -7081,14 +6573,6 @@
    {
     "kind": "event",
     "day": 4,
-    "start": 1050,
-    "end": 1110,
-    "type": "MTG",
-    "eventId": "000658948"
-   },
-   {
-    "kind": "event",
-    "day": 4,
     "start": 1140,
     "end": 1200,
     "type": "MTG",
@@ -7106,14 +6590,6 @@
    },
    {
     "kind": "event",
-    "day": 1,
-    "start": 1140,
-    "end": 1260,
-    "type": "MTG",
-    "eventId": "000660368"
-   },
-   {
-    "kind": "event",
     "day": 2,
     "start": 1140,
     "end": 1200,
@@ -7127,6 +6603,14 @@
     "end": 1200,
     "type": "MTG",
     "eventId": "000651033"
+   },
+   {
+    "kind": "event",
+    "day": 5,
+    "start": 990,
+    "end": 1140,
+    "type": "MTG",
+    "eventId": "000660368"
    }
   ],
   "SB0305": [
@@ -7170,9 +6654,9 @@
     "kind": "event",
     "day": 1,
     "start": 1140,
-    "end": 1200,
+    "end": 1260,
     "type": "MTG",
-    "eventId": "000658901"
+    "eventId": "000657004"
    },
    {
     "kind": "event",
@@ -7186,9 +6670,9 @@
     "kind": "event",
     "day": 3,
     "start": 1140,
-    "end": 1230,
+    "end": 1200,
     "type": "MTG",
-    "eventId": "000657004"
+    "eventId": "000651052"
    },
    {
     "kind": "event",
@@ -7202,27 +6686,11 @@
   "SB0319": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 1140,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000660386"
-   },
-   {
-    "kind": "event",
     "day": 2,
     "start": 1145,
     "end": 1175,
     "type": "MTG",
     "eventId": "000651859"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1140,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000659536"
    },
    {
     "kind": "event",
@@ -7268,36 +6736,46 @@
     "eventId": "000651039"
    }
   ],
-  "SH0100": [
+  "SH0100": [],
+  "SH0131": [
    {
     "kind": "event",
     "day": 2,
-    "start": 1110,
-    "end": 1200,
+    "start": 1080,
+    "end": 1140,
     "type": "MTG",
-    "eventId": "000644426"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1110,
-    "end": 1165,
-    "type": "MTG",
-    "eventId": "000644419"
+    "eventId": "000659909"
    },
    {
     "kind": "event",
     "day": 5,
-    "start": 455,
-    "end": 535,
+    "start": 900,
+    "end": 960,
     "type": "MTG",
-    "eventId": "000644340"
+    "eventId": "000659909"
    }
   ],
-  "SH0131": [],
-  "SH0135": [],
+  "SH0135": [
+   {
+    "kind": "event",
+    "day": 1,
+    "start": 870,
+    "end": 975,
+    "type": "MTG",
+    "eventId": "000656799"
+   }
+  ],
   "SH0235": [],
-  "SH0240": [],
+  "SH0240": [
+   {
+    "kind": "event",
+    "day": 1,
+    "start": 1140,
+    "end": 1200,
+    "type": "MTG",
+    "eventId": "000659909"
+   }
+  ],
   "SH0245": [
    {
     "kind": "event",
@@ -7309,16 +6787,7 @@
    }
   ],
   "SH0425V": [],
-  "SM1005": [
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 1080,
-    "end": 1170,
-    "type": "MTG",
-    "eventId": "000660398"
-   }
-  ],
+  "SM1005": [],
   "SM1009": [
    {
     "kind": "event",
@@ -7330,27 +6799,11 @@
    },
    {
     "kind": "event",
-    "day": 2,
-    "start": 1050,
-    "end": 1125,
-    "type": "MTG",
-    "eventId": "000657278"
-   },
-   {
-    "kind": "event",
     "day": 3,
     "start": 1035,
     "end": 1155,
     "type": "MTG",
     "eventId": "000644122"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1050,
-    "end": 1230,
-    "type": "MTG",
-    "eventId": "000655530"
    },
    {
     "kind": "event",
@@ -7369,6 +6822,14 @@
     "end": 945,
     "type": "TOUR",
     "eventId": "000652085"
+   },
+   {
+    "kind": "event",
+    "day": 4,
+    "start": 960,
+    "end": 1020,
+    "type": "MTG",
+    "eventId": "000659909"
    }
   ],
   "SM1048": [
@@ -7395,34 +6856,9 @@
     "end": 900,
     "type": "MTG",
     "eventId": "000655529"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1050,
-    "end": 1125,
-    "type": "DISC",
-    "eventId": "000660351"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1050,
-    "end": 1125,
-    "type": "INFO",
-    "eventId": "000667217"
    }
   ],
-  "SM1064": [
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1065,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000655172"
-   }
-  ],
+  "SM1064": [],
   "SM1076": [
    {
     "kind": "event",
@@ -7442,14 +6878,6 @@
     "end": 1110,
     "type": "MTG",
     "eventId": "000659486"
-   },
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 620,
-    "end": 655,
-    "type": "MTG",
-    "eventId": "000659487"
    }
   ],
   "SM1153": [],
@@ -7490,35 +6918,10 @@
     "end": 825,
     "type": "MTG",
     "eventId": "000653829"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1035,
-    "end": 1095,
-    "type": "MTG",
-    "eventId": "000667519"
    }
   ],
-  "SM2150": [
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1035,
-    "end": 1095,
-    "type": "MTG",
-    "eventId": "000667519"
-   }
-  ],
+  "SM2150": [],
   "SM2180": [
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 765,
-    "end": 855,
-    "type": "MTG",
-    "eventId": "000659901"
-   },
    {
     "kind": "event",
     "day": 4,
@@ -7555,14 +6958,6 @@
    },
    {
     "kind": "event",
-    "day": 4,
-    "start": 780,
-    "end": 900,
-    "type": "MTG",
-    "eventId": "000659477"
-   },
-   {
-    "kind": "event",
     "day": 5,
     "start": 900,
     "end": 1020,
@@ -7577,70 +6972,18 @@
   "SOE0001": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 1080,
-    "end": 1140,
-    "type": "MTG",
-    "eventId": "000659895"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 990,
-    "end": 1110,
-    "type": "SMNR",
-    "eventId": "000659545"
-   }
-  ],
-  "SOE0004": [
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1110,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000654083"
-   }
-  ],
-  "SOE0024": [
-   {
-    "kind": "event",
     "day": 2,
     "start": 1050,
-    "end": 1170,
+    "end": 1140,
     "type": "MTG",
-    "eventId": "000660638"
+    "eventId": "000660373"
    }
   ],
-  "SOE0040": [
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 480,
-    "end": 535,
-    "type": "MTG",
-    "eventId": "000644341"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 900,
-    "end": 955,
-    "type": "WRKS",
-    "eventId": "000644427"
-   }
-  ],
+  "SOE0004": [],
+  "SOE0024": [],
+  "SOE0040": [],
   "SOE0103": [],
-  "SOE0105": [
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 600,
-    "end": 660,
-    "type": "MTG",
-    "eventId": "000660355"
-   }
-  ],
+  "SOE0105": [],
   "SOE0125": [],
   "SOE0200": [],
   "SOE0205": [],
@@ -7673,32 +7016,7 @@
    }
   ],
   "SON0044": [],
-  "SON0048": [
-   {
-    "kind": "event",
-    "day": 1,
-    "start": 1080,
-    "end": 1200,
-    "type": "MTG",
-    "eventId": "000660391"
-   },
-   {
-    "kind": "event",
-    "day": 2,
-    "start": 1110,
-    "end": 1170,
-    "type": "WRKS",
-    "eventId": "000660403"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1080,
-    "end": 1260,
-    "type": "MTG",
-    "eventId": "000658473"
-   }
-  ],
+  "SON0048": [],
   "SON0050": [
    {
     "kind": "event",
@@ -7711,56 +7029,23 @@
    {
     "kind": "event",
     "day": 2,
-    "start": 1050,
-    "end": 1290,
+    "start": 1020,
+    "end": 1200,
     "type": "MTG",
-    "eventId": "000660626"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 760,
-    "end": 815,
-    "type": "MTG",
-    "eventId": "000659535"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1080,
-    "end": 1260,
-    "type": "MTG",
-    "eventId": "000658474"
+    "eventId": "000658878"
    }
   ],
   "SON0054": [],
-  "SON0056": [
-   {
-    "kind": "event",
-    "day": 5,
-    "start": 780,
-    "end": 840,
-    "type": "INFO",
-    "eventId": "000657635"
-   }
-  ],
+  "SON0056": [],
   "SU0131A": [],
   "SU0220": [
    {
     "kind": "event",
     "day": 4,
-    "start": 900,
-    "end": 1020,
+    "start": 855,
+    "end": 1050,
     "type": "MTG",
-    "eventId": "000651590"
-   },
-   {
-    "kind": "event",
-    "day": 4,
-    "start": 1110,
-    "end": 1165,
-    "type": "MTG",
-    "eventId": "000644419"
+    "eventId": "000659890"
    }
   ],
   "SU0225": [
@@ -7770,76 +7055,43 @@
     "start": 720,
     "end": 765,
     "type": "MTG",
-    "eventId": "000654025"
+    "eventId": "000657475"
    },
    {
     "kind": "event",
-    "day": 2,
-    "start": 660,
-    "end": 735,
-    "type": "MTG",
-    "eventId": "000657961"
-   },
-   {
-    "kind": "event",
-    "day": 3,
+    "day": 5,
     "start": 750,
-    "end": 885,
+    "end": 960,
     "type": "MTG",
-    "eventId": "000658935"
+    "eventId": "000660203"
    }
   ],
-  "SU0251": [],
+  "SU0251": [
+   {
+    "kind": "event",
+    "day": 1,
+    "start": 630,
+    "end": 720,
+    "type": "MTG",
+    "eventId": "000653018"
+   }
+  ],
   "SU0349A": [],
   "TFM0210": [],
   "TFM0215": [],
   "TFM0280": [],
-  "TO0247": [
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 900,
-    "end": 1020,
-    "type": "MTG",
-    "eventId": "000657923"
-   }
-  ],
+  "TO0247": [],
   "TO0248": [],
   "TO0250": [],
-  "TO0255": [
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1020,
-    "end": 1110,
-    "type": "MTG",
-    "eventId": "000659163"
-   }
-  ],
+  "TO0255": [],
   "UH0014": [
    {
     "kind": "event",
-    "day": 1,
-    "start": 990,
-    "end": 1110,
+    "day": 2,
+    "start": 1120,
+    "end": 1180,
     "type": "MTG",
-    "eventId": "000652781"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 965,
-    "end": 1050,
-    "type": "MTG",
-    "eventId": "000652979"
-   },
-   {
-    "kind": "event",
-    "day": 3,
-    "start": 1080,
-    "end": 1230,
-    "type": "MTG",
-    "eventId": "000660631"
+    "eventId": "000644316"
    }
   ],
   "UH0037": [
@@ -7866,6 +7118,14 @@
     "end": 720,
     "type": "TOUR",
     "eventId": "000652231"
+   },
+   {
+    "kind": "event",
+    "day": 4,
+    "start": 720,
+    "end": 855,
+    "type": "MTG",
+    "eventId": "000659498"
    }
   ],
   "UH0038": [],
@@ -7884,11 +7144,11 @@
   "UH0056": [
    {
     "kind": "event",
-    "day": 4,
-    "start": 690,
-    "end": 745,
-    "type": "SMNR",
-    "eventId": "000659239"
+    "day": 2,
+    "start": 960,
+    "end": 1125,
+    "type": "WRKS",
+    "eventId": "000667600"
    }
   ],
   "UH0066": [
@@ -7925,10 +7185,5947 @@
     "end": 660,
     "type": "TOUR",
     "eventId": "000652085"
+   },
+   {
+    "kind": "event",
+    "day": 3,
+    "start": 780,
+    "end": 840,
+    "type": "MTG",
+    "eventId": "000659909"
    }
   ],
   "UH0086": [],
   "UH0353": [],
   "UH0448": []
- }
+ },
+ "ahead": [
+  {
+   "_meta": {
+    "term": "1268",
+    "week": "12/07/2026",
+    "weekStart": "2026-12-07",
+    "weekEnd": "2026-12-13",
+    "generated": "2026-11-29",
+    "source": "https://courses.erppub.osu.edu/psc/ps/EMPLOYEE/PUB/c/OSR_CUSTOM_MENU.OSR_ROOM_MATRIX.GBL",
+    "requests": 427,
+    "cacheReplay": false,
+    "wallClockSeconds": 341.2,
+    "counts": {
+     "roomsRequested": 425,
+     "roomsParsed": 425,
+     "events": 489,
+     "distinctEventIds": 269,
+     "roomsWithEvents": 218,
+     "eventTypes": {
+      "MTG": 405,
+      "TOUR": 61,
+      "RCPT": 1,
+      "INFO": 11,
+      "WRKS": 9,
+      "DISC": 1,
+      "SMNR": 1
+     },
+     "blockCells": 162,
+     "distinctBlockIds": 8,
+     "roomsWithBlocks": 56,
+     "classCellsSeenAndDiscarded": 5703,
+     "classBookingsSeenAndDiscarded": 6657,
+     "combinedSectionCells": 771,
+     "invalidValue": 0,
+     "noGrid": 0
+    },
+    "partial": false,
+    "invalidValueRooms": [],
+    "noGridRooms": []
+   },
+   "rooms": {
+    "AA0005": [],
+    "AA0108": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1065,
+      "end": 1155,
+      "type": "MTG",
+      "eventId": "000653010"
+     }
+    ],
+    "AA0210": [],
+    "AA0211": [],
+    "AA0246": [],
+    "AA0247": [],
+    "AE0100": [],
+    "AE0103": [],
+    "AE0104": [],
+    "AE0219": [],
+    "AE0245": [],
+    "AP0002": [],
+    "AP0012": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1080,
+      "end": 1170,
+      "type": "MTG",
+      "eventId": "000652352"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 660,
+      "end": 720,
+      "type": "MTG",
+      "eventId": "000657423"
+     }
+    ],
+    "AP0243": [],
+    "AP0269": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000656939"
+     }
+    ],
+    "AP0384": [],
+    "AP0386": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 960,
+      "end": 1035,
+      "type": "MTG",
+      "eventId": "000657076"
+     }
+    ],
+    "AP0388": [],
+    "AS0202": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 1050,
+      "end": 1170,
+      "type": "MTG",
+      "eventId": "000660264"
+     }
+    ],
+    "AS0210": [],
+    "BE0120": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643994"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644016"
+     }
+    ],
+    "BE0128": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 825,
+      "end": 945,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 825,
+      "end": 945,
+      "type": "TOUR",
+      "eventId": "000652231"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 570,
+      "end": 675,
+      "type": "TOUR",
+      "eventId": "000652231"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 830,
+      "end": 915,
+      "type": "TOUR",
+      "eventId": "000652275"
+     }
+    ],
+    "BE0130": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000651917"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000653434"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 855,
+      "end": 945,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 615,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000652112"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 570,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652231"
+     }
+    ],
+    "BE0136": [
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "BE0140": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 830,
+      "end": 885,
+      "type": "MTG",
+      "eventId": "000653905"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 830,
+      "end": 885,
+      "type": "MTG",
+      "eventId": "000653905"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "BE0144": [],
+    "BE0148": [],
+    "BE0180": [],
+    "BE0184": [],
+    "BE0188": [],
+    "BE0198": [],
+    "BE0260": [],
+    "BE0272": [],
+    "BE0285": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 825,
+      "end": 885,
+      "type": "MTG",
+      "eventId": "000655225"
+     }
+    ],
+    "BE0394": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644004"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644020"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 900,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667907"
+     }
+    ],
+    "BI0609": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 930,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000653138"
+     }
+    ],
+    "BI0668": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000652678"
+     }
+    ],
+    "BI0676": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 600,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000656266"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 600,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000656266"
+     }
+    ],
+    "BI0684": [],
+    "BI0984": [],
+    "BO0116": [],
+    "BO0118": [],
+    "BO0120": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1110,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000652658"
+     }
+    ],
+    "BO0124": [],
+    "BO0128": [],
+    "BO0311": [
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000659970"
+     }
+    ],
+    "BO0313": [
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000659970"
+     }
+    ],
+    "BO0314": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644005"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644018"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 930,
+      "type": "MTG",
+      "eventId": "000659970"
+     }
+    ],
+    "BO0316": [
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 930,
+      "type": "MTG",
+      "eventId": "000659970"
+     }
+    ],
+    "BO0317": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644006"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1095,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644470"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 705,
+      "end": 915,
+      "type": "MTG",
+      "eventId": "000667895"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 690,
+      "type": "MTG",
+      "eventId": "000659970"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 840,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000659970"
+     }
+    ],
+    "BO0318": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644003"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644018"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000659970"
+     }
+    ],
+    "CB0130": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 420,
+      "end": 780,
+      "type": "RCPT",
+      "eventId": "000667948"
+     }
+    ],
+    "CH0015": [],
+    "CH0218": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000660104"
+     }
+    ],
+    "CH0228": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 760,
+      "end": 815,
+      "type": "MTG",
+      "eventId": "000652323"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 810,
+      "type": "MTG",
+      "eventId": "000660104"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 840,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000660306"
+     }
+    ],
+    "CH0232": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000660104"
+     }
+    ],
+    "CH0240": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000660306"
+     }
+    ],
+    "CH0312": [
+     {
+      "kind": "event",
+      "day": 0,
+      "start": 930,
+      "end": 1050,
+      "type": "MTG",
+      "eventId": "000656946"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 990,
+      "end": 1110,
+      "type": "MTG",
+      "eventId": "000656946"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 830,
+      "end": 890,
+      "type": "MTG",
+      "eventId": "000653109"
+     }
+    ],
+    "CL0102": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 690,
+      "end": 745,
+      "type": "MTG",
+      "eventId": "000657231"
+     }
+    ],
+    "CL0109": [],
+    "CL0112": [],
+    "CL0115": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 780,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000652306"
+     }
+    ],
+    "CL0119": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 585,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000653169"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 720,
+      "end": 780,
+      "type": "MTG",
+      "eventId": "000652305"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 540,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000652309"
+     }
+    ],
+    "CL0120": [],
+    "CL0133": [],
+    "CL0135": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 720,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000652310"
+     }
+    ],
+    "CL0137": [],
+    "CL0171": [],
+    "CL0177": [],
+    "CL0220": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1095,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644465"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1095,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644470"
+     }
+    ],
+    "CL0277": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 840,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000652308"
+     }
+    ],
+    "CM0100": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000658597"
+     }
+    ],
+    "CM0107": [],
+    "CM0193": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 780,
+      "end": 810,
+      "type": "MTG",
+      "eventId": "000655514"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 780,
+      "end": 810,
+      "type": "MTG",
+      "eventId": "000655514"
+     }
+    ],
+    "CM0200": [],
+    "CM0207": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 770,
+      "end": 820,
+      "type": "MTG",
+      "eventId": "000657496"
+     }
+    ],
+    "CM0227": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 450,
+      "end": 565,
+      "type": "MTG",
+      "eventId": "000659631"
+     }
+    ],
+    "CM0293": [],
+    "CM0307": [],
+    "CM0393": [],
+    "CZ0140": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 955,
+      "end": 1035,
+      "type": "MTG",
+      "eventId": "000658124"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644016"
+     }
+    ],
+    "CZ0150": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643998"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644009"
+     }
+    ],
+    "CZ0160": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 690,
+      "end": 1125,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643995"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 615,
+      "end": 680,
+      "type": "TOUR",
+      "eventId": "000652112"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 690,
+      "end": 1125,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644010"
+     }
+    ],
+    "CZ0180": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000651917"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 615,
+      "end": 675,
+      "type": "TOUR",
+      "eventId": "000652803"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 615,
+      "end": 680,
+      "type": "TOUR",
+      "eventId": "000652231"
+     }
+    ],
+    "CZ0230": [],
+    "CZ0330": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 540,
+      "end": 600,
+      "type": "MTG",
+      "eventId": "000667516"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 840,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000667517"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 720,
+      "end": 765,
+      "type": "INFO",
+      "eventId": "000653342"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 780,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000653099"
+     }
+    ],
+    "DB0024": [],
+    "DB0029": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000651917"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 615,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 570,
+      "end": 680,
+      "type": "TOUR",
+      "eventId": "000652112"
+     }
+    ],
+    "DB0030": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652084"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 810,
+      "end": 870,
+      "type": "MTG",
+      "eventId": "000654060"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 765,
+      "end": 815,
+      "type": "MTG",
+      "eventId": "000655528"
+     }
+    ],
+    "DB0047": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 655,
+      "type": "MTG",
+      "eventId": "000655528"
+     }
+    ],
+    "DB0048": [],
+    "DB0049": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 720,
+      "end": 810,
+      "type": "WRKS",
+      "eventId": "000655852"
+     }
+    ],
+    "DB0060": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 855,
+      "end": 945,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 620,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652112"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 570,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652231"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 855,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652275"
+     }
+    ],
+    "DB0062": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000659108"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 825,
+      "end": 885,
+      "type": "TOUR",
+      "eventId": "000652231"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000659108"
+     }
+    ],
+    "DB0070": [],
+    "DB0080": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644465"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1095,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644470"
+     }
+    ],
+    "DB0140": [],
+    "DB0150": [],
+    "DB1080": [],
+    "DB1116": [],
+    "DB1186": [],
+    "DB2078": [],
+    "DB2174": [],
+    "DB3116": [],
+    "DE0202": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 855,
+      "end": 945,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 690,
+      "end": 745,
+      "type": "MTG",
+      "eventId": "000655528"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 570,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652275"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 860,
+      "end": 930,
+      "type": "TOUR",
+      "eventId": "000652275"
+     }
+    ],
+    "DE0206": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000651917"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000653434"
+     }
+    ],
+    "DE0207": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 720,
+      "end": 765,
+      "type": "INFO",
+      "eventId": "000653468"
+     }
+    ],
+    "DE0209": [],
+    "DE0213": [],
+    "DE0214": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000652287"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 720,
+      "end": 765,
+      "type": "INFO",
+      "eventId": "000653393"
+     }
+    ],
+    "DE0238": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 575,
+      "end": 655,
+      "type": "MTG",
+      "eventId": "000657091"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1080,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000657092"
+     }
+    ],
+    "DE0245": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 585,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652231"
+     }
+    ],
+    "DE0250": [],
+    "DE0253": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 970,
+      "end": 1030,
+      "type": "MTG",
+      "eventId": "000652824"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 1050,
+      "end": 1110,
+      "type": "MTG",
+      "eventId": "000652824"
+     }
+    ],
+    "DE0262": [],
+    "DE0265": [],
+    "DE0268": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 550,
+      "end": 675,
+      "type": "MTG",
+      "eventId": "000644096"
+     }
+    ],
+    "DE0447": [],
+    "DL0113": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1155,
+      "end": 1305,
+      "type": "MTG",
+      "eventId": "000644002"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000655526"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644018"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000651111"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 1050,
+      "end": 1185,
+      "type": "INFO",
+      "eventId": "000658635"
+     }
+    ],
+    "DL0264": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644005"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644021"
+     }
+    ],
+    "DL0266": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644003"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644020"
+     }
+    ],
+    "DL0280": [],
+    "DL0305": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000656909"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643999"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644012"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "DL0317": [],
+    "DL0357": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643995"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644010"
+     }
+    ],
+    "DL0369": [],
+    "DU0012": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 840,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000655910"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 660,
+      "end": 825,
+      "type": "MTG",
+      "eventId": "000657553"
+     }
+    ],
+    "DU0016": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 660,
+      "end": 720,
+      "type": "MTG",
+      "eventId": "000656828"
+     }
+    ],
+    "DU0020": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 660,
+      "end": 720,
+      "type": "MTG",
+      "eventId": "000656823"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000657831"
+     }
+    ],
+    "DU0024": [],
+    "DU0027": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 830,
+      "end": 890,
+      "type": "MTG",
+      "eventId": "000653108"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000656826"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 830,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000653503"
+     }
+    ],
+    "EA0160": [
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 720,
+      "end": 825,
+      "type": "MTG",
+      "eventId": "000667680"
+     }
+    ],
+    "EA0170": [],
+    "EA0275": [],
+    "EA0285": [],
+    "EA0295": [],
+    "EC0014": [],
+    "EC0015": [],
+    "EC0017": [],
+    "EC0018": [],
+    "EC0202": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0204": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0206": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0209": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0211": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0212": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000654616"
+     },
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0214": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0218": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0222": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 540,
+      "end": 600,
+      "type": "MTG",
+      "eventId": "000657178"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 540,
+      "end": 600,
+      "type": "MTG",
+      "eventId": "000657178"
+     }
+    ],
+    "EC0226": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0230": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0238": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1140,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000655528"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1140,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38762"
+     }
+    ],
+    "EC0240": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0243": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0245": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0246": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0248": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0254": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0258": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0304": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0306": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1230,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1230,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     }
+    ],
+    "EC0311": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1110,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1230,
+      "end": 1380,
+      "type": null,
+      "eventId": "38763"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 720,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000643872"
+     }
+    ],
+    "EC0312": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0314": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0318": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0322": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0326": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0330": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0338": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000652101"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 720,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000655500"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0340": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0346": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0348": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0354": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EC0358": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38764"
+     }
+    ],
+    "EL1008": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1020,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000660290"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1200,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     }
+    ],
+    "EL2001": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "EL2002": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 690,
+      "end": 750,
+      "type": "MTG",
+      "eventId": "000653930"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 840,
+      "end": 930,
+      "type": "WRKS",
+      "eventId": "000655852"
+     },
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1140,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 780,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000657289"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644021"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 540,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000660291"
+     }
+    ],
+    "EL2003": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 870,
+      "end": 930,
+      "type": "MTG",
+      "eventId": "000653317"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000658950"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1170,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000658950"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "EL2004": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "33544"
+     },
+     {
+      "kind": "event",
+      "day": 6,
+      "start": 780,
+      "end": 930,
+      "type": "MTG",
+      "eventId": "000652808"
+     }
+    ],
+    "FL1000": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643995"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644012"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000651257"
+     }
+    ],
+    "FL2020": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643996"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644009"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000651621"
+     }
+    ],
+    "FL2040": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643999"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1155,
+      "end": 1305,
+      "type": "MTG",
+      "eventId": "000644017"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 660,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000653877"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660012"
+     }
+    ],
+    "FL2100": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1020,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000657703"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 760,
+      "end": 815,
+      "type": "MTG",
+      "eventId": "000653526"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1020,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000657703"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660012"
+     }
+    ],
+    "FL2110": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000657081"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1020,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000657703"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000657858"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660012"
+     }
+    ],
+    "FL2125/35": [],
+    "HA0005": [],
+    "HA0006": [],
+    "HA0012": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000651917"
+     }
+    ],
+    "HA0024": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 780,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000660470"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 620,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652112"
+     }
+    ],
+    "HA0025": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644006"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644021"
+     }
+    ],
+    "HA0105": [],
+    "HA0205": [],
+    "HA0206": [],
+    "HA0224": [],
+    "HA0225": [],
+    "HC0171": [],
+    "HC0246": [],
+    "HC0250": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644005"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644019"
+     }
+    ],
+    "HC0262": [],
+    "HC0346D": [],
+    "HC0362": [],
+    "HC0364": [],
+    "HH0042": [
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 945,
+      "type": "MTG",
+      "eventId": "000660012"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "HH0045": [
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 945,
+      "type": "MTG",
+      "eventId": "000660012"
+     }
+    ],
+    "HH0046": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000651917"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000660012"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "HH0050": [
+     {
+      "kind": "event",
+      "day": 0,
+      "start": 1110,
+      "end": 1230,
+      "type": "MTG",
+      "eventId": "000653357"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652084"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 945,
+      "type": "MTG",
+      "eventId": "000660012"
+     }
+    ],
+    "HH0056": [],
+    "HH0062": [],
+    "HH0071": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 825,
+      "end": 885,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 750,
+      "end": 840,
+      "type": "WRKS",
+      "eventId": "000655852"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660012"
+     }
+    ],
+    "HH0120": [],
+    "HH0120C": [],
+    "HH0145": [],
+    "HH0159": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000653156"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000658144"
+     }
+    ],
+    "HH0160": [],
+    "HH0180": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643994"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644013"
+     }
+    ],
+    "HH0186": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 825,
+      "end": 880,
+      "type": "MTG",
+      "eventId": "000654407"
+     }
+    ],
+    "HH0251": [],
+    "HH0259": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000658151"
+     }
+    ],
+    "HH0306": [],
+    "HH0351": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 480,
+      "end": 560,
+      "type": "MTG",
+      "eventId": "000653658"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 560,
+      "type": "MTG",
+      "eventId": "000653658"
+     }
+    ],
+    "HH0359": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 970,
+      "end": 1050,
+      "type": "MTG",
+      "eventId": "000667952"
+     }
+    ],
+    "HH0451": [],
+    "HH0488": [],
+    "HI0030": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     }
+    ],
+    "HI0031": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1080,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     }
+    ],
+    "HI0035": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1110,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     }
+    ],
+    "HI0131": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 390,
+      "end": 450,
+      "type": "MTG",
+      "eventId": "000660610"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "38774"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1065,
+      "end": 1185,
+      "type": "MTG",
+      "eventId": "000651664"
+     }
+    ],
+    "HI0306": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 540,
+      "end": 600,
+      "type": "MTG",
+      "eventId": "000657359"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644004"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 540,
+      "end": 600,
+      "type": "MTG",
+      "eventId": "000657359"
+     }
+    ],
+    "HI0324": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643997"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1050,
+      "end": 1230,
+      "type": "MTG",
+      "eventId": "000656959"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644011"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000656960"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 915,
+      "end": 1095,
+      "type": "WRKS",
+      "eventId": "000660273"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 840,
+      "end": 945,
+      "type": "WRKS",
+      "eventId": "000667265"
+     }
+    ],
+    "HI0446": [],
+    "IH0100": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1230,
+      "end": 1380,
+      "type": null,
+      "eventId": "38761"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1230,
+      "end": 1380,
+      "type": null,
+      "eventId": "38761"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1230,
+      "end": 1380,
+      "type": null,
+      "eventId": "38761"
+     }
+    ],
+    "JE0001": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1050,
+      "end": 1110,
+      "type": "MTG",
+      "eventId": "000652668"
+     }
+    ],
+    "JE0040": [],
+    "JE0050": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000657191"
+     }
+    ],
+    "JE0060": [],
+    "JE0136": [],
+    "JE0140": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 780,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000653441"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 780,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000653441"
+     }
+    ],
+    "JE0155": [],
+    "JE0160": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 830,
+      "end": 885,
+      "type": "MTG",
+      "eventId": "000654738"
+     }
+    ],
+    "JE0164": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 550,
+      "end": 605,
+      "type": "MTG",
+      "eventId": "000652866"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 550,
+      "end": 605,
+      "type": "MTG",
+      "eventId": "000652866"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 535,
+      "type": "MTG",
+      "eventId": "000654738"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 550,
+      "end": 605,
+      "type": "MTG",
+      "eventId": "000654738"
+     }
+    ],
+    "JE0355": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 780,
+      "end": 870,
+      "type": "MTG",
+      "eventId": "000653075"
+     }
+    ],
+    "JR0100D": [],
+    "JR0106": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 840,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000651195"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1080,
+      "end": 1170,
+      "type": "MTG",
+      "eventId": "000656903"
+     }
+    ],
+    "JR0139": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000651917"
+     }
+    ],
+    "JR0143": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652084"
+     }
+    ],
+    "JR0216": [],
+    "JR0221": [],
+    "JR0224": [],
+    "JR0239": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 830,
+      "end": 885,
+      "type": "MTG",
+      "eventId": "000653891"
+     }
+    ],
+    "JR0251": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643998"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 960,
+      "end": 1035,
+      "type": "MTG",
+      "eventId": "000657694"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1080,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000657502"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644014"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1080,
+      "end": 1185,
+      "type": "MTG",
+      "eventId": "000660372"
+     }
+    ],
+    "JR0270": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643999"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644014"
+     }
+    ],
+    "JR0274": [
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 945,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000660300"
+     }
+    ],
+    "JR0291": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1080,
+      "end": 1170,
+      "type": "DISC",
+      "eventId": "000657436"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 830,
+      "end": 915,
+      "type": "TOUR",
+      "eventId": "000652275"
+     }
+    ],
+    "JR0295": [],
+    "JR0300": [],
+    "JR0304": [],
+    "JR0353": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 720,
+      "end": 765,
+      "type": "INFO",
+      "eventId": "000653341"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 825,
+      "end": 890,
+      "type": "MTG",
+      "eventId": "000652895"
+     }
+    ],
+    "JR0360": [],
+    "JR0371": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643996"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 570,
+      "end": 680,
+      "type": "TOUR",
+      "eventId": "000652112"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644016"
+     }
+    ],
+    "JR0375": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 540,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000652303"
+     }
+    ],
+    "JR0387": [],
+    "KH0102": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 570,
+      "end": 690,
+      "type": "MTG",
+      "eventId": "000652995"
+     }
+    ],
+    "KH0103": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 750,
+      "end": 930,
+      "type": "MTG",
+      "eventId": "000659611"
+     }
+    ],
+    "KH0104": [],
+    "KH0112": [],
+    "KH0114": [],
+    "KH0116": [],
+    "KH0231A": [],
+    "KH0244": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667877"
+     }
+    ],
+    "KH0245": [],
+    "KH0333": [],
+    "KH0370": [],
+    "KH0460": [],
+    "KN0175": [],
+    "KN0176": [],
+    "KN0177": [],
+    "KN0190": [],
+    "KN0195": [],
+    "KN0250": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 900,
+      "end": 985,
+      "type": "MTG",
+      "eventId": "000660290"
+     }
+    ],
+    "KN0258": [],
+    "KN0269": [],
+    "KN0430": [],
+    "LZ0001": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 825,
+      "end": 945,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 855,
+      "end": 930,
+      "type": "TOUR",
+      "eventId": "000652231"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     }
+    ],
+    "LZ0002": [
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 550,
+      "end": 605,
+      "type": "MTG",
+      "eventId": "000667820"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     }
+    ],
+    "LZ0018": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 840,
+      "end": 900,
+      "type": "INFO",
+      "eventId": "000658174"
+     },
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 840,
+      "end": 900,
+      "type": "INFO",
+      "eventId": "000658174"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 690,
+      "end": 750,
+      "type": "MTG",
+      "eventId": "000656179"
+     }
+    ],
+    "LZ0021": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     },
+     {
+      "kind": "block",
+      "day": 2,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     }
+    ],
+    "LZ0034": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 615,
+      "end": 680,
+      "type": "TOUR",
+      "eventId": "000652112"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 1050,
+      "end": 1380,
+      "type": null,
+      "eventId": "35693"
+     }
+    ],
+    "LZ0120": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 690,
+      "end": 780,
+      "type": "MTG",
+      "eventId": "000653203"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 840,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000634690"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 630,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000653181"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 720,
+      "end": 870,
+      "type": "MTG",
+      "eventId": "000667612"
+     }
+    ],
+    "ML0100": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643994"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644013"
+     }
+    ],
+    "ML0115": [],
+    "ML0125": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000656902"
+     }
+    ],
+    "ML0129": [],
+    "ML0131": [],
+    "ML0173": [],
+    "ML0174": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 660,
+      "end": 750,
+      "type": "WRKS",
+      "eventId": "000653209"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 605,
+      "end": 660,
+      "type": "INFO",
+      "eventId": "000656073"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652231"
+     }
+    ],
+    "ML0175": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 660,
+      "end": 750,
+      "type": "MTG",
+      "eventId": "000658380"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 825,
+      "end": 915,
+      "type": "MTG",
+      "eventId": "000652629"
+     }
+    ],
+    "ML0185": [],
+    "ML0191": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644006"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644020"
+     }
+    ],
+    "MP1000": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1040,
+      "end": 1090,
+      "type": "MTG",
+      "eventId": "000654134"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1040,
+      "end": 1090,
+      "type": "MTG",
+      "eventId": "000656715"
+     }
+    ],
+    "MP1005": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 685,
+      "end": 745,
+      "type": "MTG",
+      "eventId": "000652869"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 690,
+      "type": "MTG",
+      "eventId": "000660008"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 840,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660008"
+     }
+    ],
+    "MP1008": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1020,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000658131"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000657600"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 945,
+      "type": "MTG",
+      "eventId": "000660008"
+     }
+    ],
+    "MP1015": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 830,
+      "type": "MTG",
+      "eventId": "000657598"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 840,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000657579"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1080,
+      "end": 1185,
+      "type": "MTG",
+      "eventId": "000660372"
+     }
+    ],
+    "MP1021": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 480,
+      "end": 675,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 685,
+      "end": 820,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 830,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 600,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652803"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 480,
+      "end": 675,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 685,
+      "end": 820,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 830,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 570,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652231"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 945,
+      "type": "MTG",
+      "eventId": "000660008"
+     }
+    ],
+    "MP1035": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 480,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 480,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 540,
+      "end": 630,
+      "type": "MTG",
+      "eventId": "000667938"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 945,
+      "type": "MTG",
+      "eventId": "000660008"
+     }
+    ],
+    "MP1040": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 480,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 480,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 420,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660008"
+     }
+    ],
+    "MP1041": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 480,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 480,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000660008"
+     }
+    ],
+    "MP1045": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 760,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 760,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660008"
+     }
+    ],
+    "MP1046": [
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 480,
+      "end": 605,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 1,
+      "start": 690,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 480,
+      "end": 605,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "block",
+      "day": 3,
+      "start": 690,
+      "end": 1140,
+      "type": null,
+      "eventId": "33541"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 540,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000667842"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 825,
+      "end": 890,
+      "type": "TOUR",
+      "eventId": "000652275"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000653634"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660008"
+     }
+    ],
+    "MP2015": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 870,
+      "type": "MTG",
+      "eventId": "000653829"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 540,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000653634"
+     }
+    ],
+    "MP2017": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 615,
+      "end": 675,
+      "type": "MTG",
+      "eventId": "000658877"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 900,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000654661"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 720,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000667718"
+     }
+    ],
+    "MP2019": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 900,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667881"
+     }
+    ],
+    "OR0110": [
+     {
+      "kind": "event",
+      "day": 0,
+      "start": 60,
+      "end": 450,
+      "type": "MTG",
+      "eventId": "000657458"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 60,
+      "end": 450,
+      "type": "MTG",
+      "eventId": "000657458"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652084"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643993"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 60,
+      "end": 450,
+      "type": "MTG",
+      "eventId": "000657458"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 60,
+      "end": 450,
+      "type": "MTG",
+      "eventId": "000657458"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644014"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 60,
+      "end": 450,
+      "type": "MTG",
+      "eventId": "000657458"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 540,
+      "end": 900,
+      "type": "WRKS",
+      "eventId": "000653353"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 60,
+      "end": 450,
+      "type": "MTG",
+      "eventId": "000657458"
+     },
+     {
+      "kind": "event",
+      "day": 6,
+      "start": 60,
+      "end": 450,
+      "type": "MTG",
+      "eventId": "000657458"
+     }
+    ],
+    "PA0010": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644003"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644020"
+     }
+    ],
+    "PA0020": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644004"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1110,
+      "end": 1230,
+      "type": "MTG",
+      "eventId": "000651970"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644019"
+     }
+    ],
+    "PA0040": [],
+    "PA0060": [],
+    "PEA0006": [],
+    "PEA0019": [],
+    "PEA0103": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 860,
+      "end": 945,
+      "type": "TOUR",
+      "eventId": "000652231"
+     }
+    ],
+    "PEA0105": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652084"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1080,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660168"
+     }
+    ],
+    "PEA0109": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 840,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000667971"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1080,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000660168"
+     }
+    ],
+    "PEA0110": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 600,
+      "end": 765,
+      "type": "MTG",
+      "eventId": "000660380"
+     }
+    ],
+    "PEA0111": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652084"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652231"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 860,
+      "end": 890,
+      "type": "TOUR",
+      "eventId": "000652275"
+     }
+    ],
+    "PEA0143": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 630,
+      "end": 720,
+      "type": "MTG",
+      "eventId": "000657868"
+     }
+    ],
+    "PEA0145": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 750,
+      "end": 870,
+      "type": "MTG",
+      "eventId": "000651074"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 870,
+      "end": 930,
+      "type": "MTG",
+      "eventId": "000652635"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 690,
+      "end": 870,
+      "type": "MTG",
+      "eventId": "000667978"
+     }
+    ],
+    "PEA0151": [],
+    "PEA0476": [],
+    "PO0150": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643998"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644009"
+     }
+    ],
+    "PO0160": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1020,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000658506"
+     }
+    ],
+    "PO0250": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643997"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644013"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 510,
+      "end": 960,
+      "type": "WRKS",
+      "eventId": "000655498"
+     }
+    ],
+    "PO0260": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643997"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644011"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 510,
+      "end": 960,
+      "type": "WRKS",
+      "eventId": "000655498"
+     }
+    ],
+    "PO0280": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1150,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000651364"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1050,
+      "end": 1135,
+      "type": "MTG",
+      "eventId": "000653343"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1150,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000651365"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1150,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000651364"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 420,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000651358"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 1050,
+      "end": 1135,
+      "type": "MTG",
+      "eventId": "000653343"
+     }
+    ],
+    "PS0006": [],
+    "PS0010": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 930,
+      "end": 1050,
+      "type": "MTG",
+      "eventId": "000655546"
+     }
+    ],
+    "PS0014": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 755,
+      "end": 765,
+      "type": "MTG",
+      "eventId": "000667709"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 760,
+      "end": 765,
+      "type": "MTG",
+      "eventId": "000667709"
+     }
+    ],
+    "PS0035": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 435,
+      "end": 525,
+      "type": "MTG",
+      "eventId": "000653613"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000652843"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 960,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000658650"
+     }
+    ],
+    "PS0115": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 690,
+      "end": 750,
+      "type": "MTG",
+      "eventId": "000652338"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 870,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000652329"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000655222"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 720,
+      "end": 810,
+      "type": "MTG",
+      "eventId": "000654099"
+     }
+    ],
+    "PS0217": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 990,
+      "end": 1050,
+      "type": "MTG",
+      "eventId": "000654096"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 750,
+      "end": 810,
+      "type": "MTG",
+      "eventId": "000659431"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 660,
+      "end": 750,
+      "type": "MTG",
+      "eventId": "000653976"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 660,
+      "end": 810,
+      "type": "MTG",
+      "eventId": "000659744"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 720,
+      "type": "MTG",
+      "eventId": "000644293"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 825,
+      "end": 915,
+      "type": "MTG",
+      "eventId": "000652340"
+     }
+    ],
+    "RA0009": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 600,
+      "end": 720,
+      "type": "MTG",
+      "eventId": "000653888"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000660186"
+     }
+    ],
+    "RA0059": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643996"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 970,
+      "end": 1025,
+      "type": "MTG",
+      "eventId": "000643822"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1040,
+      "end": 1100,
+      "type": "MTG",
+      "eventId": "000653888"
+     }
+    ],
+    "RA0100": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643997"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1080,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000655504"
+     }
+    ],
+    "RA0110": [],
+    "RA0115": [
+     {
+      "kind": "event",
+      "day": 0,
+      "start": 780,
+      "end": 1080,
+      "type": "MTG",
+      "eventId": "000655521"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000657077"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 950,
+      "end": 1030,
+      "type": "MTG",
+      "eventId": "000657548"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1050,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000657077"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000657077"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 770,
+      "end": 840,
+      "type": "MTG",
+      "eventId": "000657548"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 950,
+      "end": 1030,
+      "type": "MTG",
+      "eventId": "000657548"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 1050,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000657077"
+     }
+    ],
+    "SB0105": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1230,
+      "type": "MTG",
+      "eventId": "000644797"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1245,
+      "end": 1305,
+      "type": "MTG",
+      "eventId": "000644007"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1260,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000660272"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1245,
+      "end": 1305,
+      "type": "MTG",
+      "eventId": "000644022"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 600,
+      "end": 720,
+      "type": "MTG",
+      "eventId": "000652959"
+     }
+    ],
+    "SB0200": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651036"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651032"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667893"
+     }
+    ],
+    "SB0205": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644000"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644011"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667893"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "SB0209": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651038"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651034"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667893"
+     }
+    ],
+    "SB0210": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643993"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644012"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667893"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "SB0215": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644001"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644015"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667893"
+     }
+    ],
+    "SB0220": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651060"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667893"
+     }
+    ],
+    "SB0230": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1080,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000651035"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1200,
+      "end": 1260,
+      "type": "MTG",
+      "eventId": "000651061"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 480,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000667893"
+     }
+    ],
+    "SB0300": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000657004"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651055"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651033"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 600,
+      "end": 705,
+      "type": "MTG",
+      "eventId": "000660367"
+     }
+    ],
+    "SB0305": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1155,
+      "end": 1215,
+      "type": "MTG",
+      "eventId": "000651030"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644015"
+     }
+    ],
+    "SB0310": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651050"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644009"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1110,
+      "end": 1320,
+      "type": "MTG",
+      "eventId": "000659891"
+     }
+    ],
+    "SB0315": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643995"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651053"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644015"
+     }
+    ],
+    "SB0319": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644797"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1145,
+      "end": 1175,
+      "type": "MTG",
+      "eventId": "000651859"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644797"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 540,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000660189"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000656262"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 1035,
+      "end": 1170,
+      "type": "MTG",
+      "eventId": "000656524"
+     }
+    ],
+    "SB0320": [],
+    "SB0330": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 1140,
+      "end": 1200,
+      "type": "MTG",
+      "eventId": "000651047"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644010"
+     }
+    ],
+    "SH0100": [],
+    "SH0131": [],
+    "SH0135": [],
+    "SH0235": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644006"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644013"
+     }
+    ],
+    "SH0240": [],
+    "SH0245": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000653845"
+     }
+    ],
+    "SH0425V": [],
+    "SM1005": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 830,
+      "end": 955,
+      "type": "MTG",
+      "eventId": "000660010"
+     }
+    ],
+    "SM1009": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1080,
+      "end": 1140,
+      "type": "MTG",
+      "eventId": "000655226"
+     },
+     {
+      "kind": "event",
+      "day": 6,
+      "start": 570,
+      "end": 690,
+      "type": "MTG",
+      "eventId": "000653907"
+     }
+    ],
+    "SM1042": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 825,
+      "end": 945,
+      "type": "TOUR",
+      "eventId": "000652085"
+     }
+    ],
+    "SM1048": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 480,
+      "end": 510,
+      "type": "MTG",
+      "eventId": "000653067"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 600,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000653066"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 840,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000655529"
+     }
+    ],
+    "SM1064": [],
+    "SM1076": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 900,
+      "end": 955,
+      "type": "MTG",
+      "eventId": "000654738"
+     }
+    ],
+    "SM1094": [],
+    "SM1138": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 720,
+      "end": 765,
+      "type": "INFO",
+      "eventId": "000658173"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1035,
+      "end": 1110,
+      "type": "MTG",
+      "eventId": "000659544"
+     }
+    ],
+    "SM1153": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1185,
+      "end": 1245,
+      "type": "MTG",
+      "eventId": "000660290"
+     },
+     {
+      "kind": "event",
+      "day": 5,
+      "start": 960,
+      "end": 1065,
+      "type": "MTG",
+      "eventId": "000659751"
+     }
+    ],
+    "SM1180": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 900,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000657697"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644021"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 850,
+      "end": 930,
+      "type": "TOUR",
+      "eventId": "000652275"
+     }
+    ],
+    "SM2006": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 840,
+      "end": 955,
+      "type": "MTG",
+      "eventId": "000658955"
+     }
+    ],
+    "SM2082": [],
+    "SM2144": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644005"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 765,
+      "end": 825,
+      "type": "MTG",
+      "eventId": "000653829"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644021"
+     }
+    ],
+    "SM2150": [],
+    "SM2180": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 1020,
+      "end": 1110,
+      "type": "MTG",
+      "eventId": "000653167"
+     }
+    ],
+    "SM2186": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 840,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000653449"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 840,
+      "end": 900,
+      "type": "MTG",
+      "eventId": "000655236"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 840,
+      "end": 960,
+      "type": "MTG",
+      "eventId": "000652311"
+     }
+    ],
+    "SM4025": [],
+    "SM4094": [],
+    "SM5024": [],
+    "SM5097": [],
+    "SOE0001": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643996"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644011"
+     }
+    ],
+    "SOE0004": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643994"
+     }
+    ],
+    "SOE0024": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643999"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644012"
+     }
+    ],
+    "SOE0040": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643997"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644012"
+     }
+    ],
+    "SOE0103": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 660,
+      "end": 900,
+      "type": "INFO",
+      "eventId": "000667808"
+     }
+    ],
+    "SOE0105": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 660,
+      "end": 900,
+      "type": "INFO",
+      "eventId": "000667808"
+     }
+    ],
+    "SOE0125": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643993"
+     }
+    ],
+    "SOE0200": [],
+    "SOE0205": [],
+    "SOE0241": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 540,
+      "end": 660,
+      "type": "MTG",
+      "eventId": "000652304"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 960,
+      "end": 1020,
+      "type": "MTG",
+      "eventId": "000657368"
+     }
+    ],
+    "SOE0245": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 810,
+      "end": 870,
+      "type": "MTG",
+      "eventId": "000653556"
+     }
+    ],
+    "SON0044": [],
+    "SON0048": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643993"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644011"
+     }
+    ],
+    "SON0050": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 630,
+      "end": 720,
+      "type": "MTG",
+      "eventId": "000654091"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643996"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644014"
+     }
+    ],
+    "SON0054": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643994"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644009"
+     }
+    ],
+    "SON0056": [],
+    "SU0131A": [],
+    "SU0220": [],
+    "SU0225": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 720,
+      "end": 765,
+      "type": "MTG",
+      "eventId": "000657475"
+     }
+    ],
+    "SU0251": [],
+    "SU0349A": [],
+    "TFM0210": [],
+    "TFM0215": [],
+    "TFM0280": [],
+    "TO0247": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643995"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1145,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644010"
+     }
+    ],
+    "TO0248": [],
+    "TO0250": [],
+    "TO0255": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644014"
+     }
+    ],
+    "UH0014": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 990,
+      "end": 1110,
+      "type": "SMNR",
+      "eventId": "000659545"
+     },
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000643993"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1125,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644013"
+     }
+    ],
+    "UH0037": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 750,
+      "end": 810,
+      "type": "MTG",
+      "eventId": "000655528"
+     },
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 825,
+      "end": 930,
+      "type": "TOUR",
+      "eventId": "000656714"
+     },
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 570,
+      "end": 720,
+      "type": "TOUR",
+      "eventId": "000652231"
+     }
+    ],
+    "UH0038": [],
+    "UH0043": [],
+    "UH0047": [],
+    "UH0051": [
+     {
+      "kind": "event",
+      "day": 4,
+      "start": 825,
+      "end": 890,
+      "type": "TOUR",
+      "eventId": "000652275"
+     },
+     {
+      "kind": "event",
+      "day": 6,
+      "start": 540,
+      "end": 1050,
+      "type": "MTG",
+      "eventId": "000660300"
+     }
+    ],
+    "UH0056": [
+     {
+      "kind": "event",
+      "day": 1,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644004"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 1050,
+      "end": 1290,
+      "type": "MTG",
+      "eventId": "000644019"
+     }
+    ],
+    "UH0066": [
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652112"
+     },
+     {
+      "kind": "event",
+      "day": 3,
+      "start": 810,
+      "end": 960,
+      "type": "TOUR",
+      "eventId": "000652231"
+     },
+     {
+      "kind": "event",
+      "day": 6,
+      "start": 540,
+      "end": 1050,
+      "type": "MTG",
+      "eventId": "000660300"
+     }
+    ],
+    "UH0082": [
+     {
+      "kind": "event",
+      "day": 2,
+      "start": 615,
+      "end": 660,
+      "type": "TOUR",
+      "eventId": "000652085"
+     },
+     {
+      "kind": "event",
+      "day": 6,
+      "start": 540,
+      "end": 1050,
+      "type": "MTG",
+      "eventId": "000660300"
+     }
+    ],
+    "UH0086": [],
+    "UH0353": [],
+    "UH0448": []
+   }
+  }
+ ]
 }

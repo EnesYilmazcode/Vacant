@@ -1,43 +1,43 @@
 {
   "term": "1268",
-  "runs": 13,
+  "runs": 14,
   "facetTotal": 26376,
   "passes": 4,
   "history": [
     {
       "pass": 1,
-      "saw": 26061,
-      "added": 26061,
+      "saw": 26269,
+      "added": 26269,
       "addedWithRoom": 8467,
-      "unionAfter": 26061
+      "unionAfter": 26269
     },
     {
       "pass": 2,
-      "saw": 26442,
-      "added": 999,
+      "saw": 26231,
+      "added": 608,
       "addedWithRoom": 5,
-      "unionAfter": 27060
+      "unionAfter": 26877
     },
     {
       "pass": 3,
-      "saw": 26144,
-      "added": 99,
+      "saw": 26312,
+      "added": 198,
       "addedWithRoom": 0,
-      "unionAfter": 27159
+      "unionAfter": 27075
     },
     {
       "pass": 4,
-      "saw": 26571,
-      "added": 0,
+      "saw": 26532,
+      "added": 84,
       "addedWithRoom": 0,
       "unionAfter": 27159
     }
   ],
   "distinctMeetings": 27159,
   "meetingsInARealRoom": 8472,
-  "missedBySinglePass": 1098,
+  "missedBySinglePass": 890,
   "roomedMissedBySinglePass": 5,
-  "requests": 541,
+  "requests": 542,
   "buckets": [
     {
       "slug": "1xxx",

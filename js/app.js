@@ -52,6 +52,7 @@ import {
   createWatch,
   followAction,
   followFix,
+  looseFix,
   roomSearchOn,
   inTermOn,
   isoDate,
@@ -3482,6 +3483,7 @@ function paintGate() {
 // the next fix against the Oval would accept every one of them.
 let lastFix = null;
 let lastFixAt = 0;
+let lastFixAccuracy = null;
 
 const watch = createWatch({
   geolocation: () => navigator.geolocation,
@@ -3489,10 +3491,10 @@ const watch = createWatch({
   onFix,
   onError: onWatchError,
   options: {
-    // Unchanged from the boot fix, and load-bearing. High accuracy is what
-    // holds the GPS chip awake, and ranking by walk minutes across a campus
-    // 2.2 km wide has never needed 5 m.
-    enableHighAccuracy: false,
+    // High accuracy, like the boot fix. Without it phones answer from wifi and
+    // cell towers, often hundreds of metres off indoors, which moves every walk
+    // figure on screen. The watch only runs while the page is visible.
+    enableHighAccuracy: true,
     // Zero, where the boot fix takes one up to a minute old. A minute of
     // walking is 78 m at WALK_MPM, nearly twice FOLLOW_M, so a cached fix here
     // is exactly the staleness this watch exists to remove.
@@ -3537,6 +3539,12 @@ function onFix(p) {
 
   const here = { lon: p.coords.longitude, lat: p.coords.latitude };
   const at = Date.now();
+  // A wifi guess arriving between GPS readings must not throw away a tight fix.
+  if (looseFix({
+    accuracy: p.coords.accuracy,
+    current: lastFix ? lastFixAccuracy : null,
+    ageMs: at - lastFixAt,
+  })) return;
   const moved = followFix({
     movedM: lastFix ? distanceMetres(lastFix, here) : Infinity,
     sinceMs: lastFix ? at - lastFixAt : Infinity,
@@ -3544,6 +3552,7 @@ function onFix(p) {
   if (!moved) return;
   lastFix = here;
   lastFixAt = at;
+  lastFixAccuracy = p.coords.accuracy;
 
   const far = offCampus(here);
   useOrigin(
@@ -3565,6 +3574,7 @@ function follow(origin) {
   if (origin?.source === 'gps') {
     lastFix = { lat: origin.lat, lon: origin.lon };
     lastFixAt = origin.at ?? Date.now();
+    lastFixAccuracy = origin.accuracy;
   }
   startWatch();
 }

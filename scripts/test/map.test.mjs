@@ -29,6 +29,17 @@ import {
   spanLimits,
   unproject,
   zoomBy,
+  LIGHT_PALETTE,
+  buildingHeightM,
+  campusBlocks,
+  drawGlow,
+  extrude,
+  frontWalls,
+  glowSet,
+  mixColor,
+  outerRing,
+  paintOrder,
+  ringArea,
 } from '../../js/map.js';
 import { bandFor, sideFor } from '../../js/sheet.js';
 
@@ -777,4 +788,94 @@ test('a room sheet dragged back down leaves the target framed high, not centred'
   const mid = (ink.top + ink.bottom) / 2;
   near(mid, ROOM_BAND.band / 2, 1, 'the pair is centred in the band it was fitted for');
   assert.ok(mid < LIST_BAND.band / 2, `${mid} is not high in the 528 px peek uncovers`);
+});
+
+// --- buildings as blocks
+
+test('a building is drawn from its largest ring, not its courtyard', () => {
+  const outer = [[0, 0], [100, 0], [100, 100], [0, 100]];
+  const court = [[40, 40], [40, 60], [60, 60], [60, 40]];
+  assert.equal(outerRing([court, outer]), outer);
+  assert.equal(ringArea(outer), 10000);
+  assert.equal(ringArea(court), -400, 'a hole winds the other way');
+});
+
+test('only the walls facing the viewer are drawn, shaded by which way they face', () => {
+  // A diamond seen from the south: its two lower edges face the viewer, one
+  // to the west and one to the east. Both winding orders give the same walls.
+  const ccw = [[50, 0], [100, 50], [50, 100], [0, 50]];
+  for (const ring of [ccw, [...ccw].reverse()]) {
+    const walls = frontWalls(ring, 10);
+    assert.equal(walls.length, 2);
+    assert.deepEqual(walls.map((w) => w.side).sort(), ['left', 'right']);
+    for (const w of walls) {
+      assert.ok(Math.min(w.pts[0][1], w.pts[1][1]) === 0, 'a back wall was drawn');
+      assert.deepEqual(w.pts[2], [w.pts[1][0], w.pts[1][1] + 10], 'the wall rises by the lift');
+    }
+  }
+  // A square: only its south edge. East and west edges run straight away from
+  // the viewer and have no face to show.
+  const square = frontWalls([[0, 0], [100, 0], [100, 100], [0, 100]], 10);
+  assert.equal(square.length, 1);
+  assert.deepEqual(square[0].pts.slice(0, 2), [[0, 0], [100, 0]]);
+});
+
+test('the roof is the footprint lifted north, and the box covers it', () => {
+  const block = extrude([[0, 0], [100, 0], [100, 50], [0, 50]], 20);
+  assert.deepEqual(block.roof[2], [100, 70]);
+  assert.deepEqual(block.box, [0, 0, 100, 70]);
+  assert.equal(block.minY, 0);
+});
+
+test('heights are guessed from footprint area, classrooms taller and both capped', () => {
+  assert.equal(buildingHeightM(1600, true), 20);
+  assert.equal(buildingHeightM(1600, false), 6 + 40 / 6);
+  assert.equal(buildingHeightM(1e7, true), 34);
+  assert.equal(buildingHeightM(1e7, false), 26);
+  assert.ok(buildingHeightM(400, true) > buildingHeightM(400, false));
+});
+
+test('blocks paint back to front, the southmost base last', () => {
+  const order = paintOrder([{ minY: 10 }, { minY: 300 }, { minY: 50 }]).map((b) => b.minY);
+  assert.deepEqual(order, [300, 50, 10]);
+});
+
+test('a lit block repaints with whatever stands in front of it, and nothing behind', () => {
+  const blocks = [
+    { code: 'behind', box: [0, 100, 50, 200] },
+    { code: 'lit', box: [0, 50, 50, 120] },
+    { code: 'front', box: [10, 0, 40, 60] },
+    { code: 'elsewhere', box: [500, 0, 600, 40] },
+  ];
+  assert.deepEqual(glowSet(blocks, (b) => b.code === 'lit'), [1, 2]);
+  assert.deepEqual(glowSet(blocks, () => false), []);
+});
+
+test('the shipped campus becomes one block per building, in paint order', () => {
+  const campus = JSON.parse(read('data/campus.json'));
+  const blocks = campusBlocks(campus);
+  assert.equal(blocks.length, campus.layers.building.length);
+  for (let i = 1; i < blocks.length; i++) assert.ok(blocks[i - 1].minY >= blocks[i].minY);
+  assert.ok(blocks.every((b) => b.walls.length > 0 && b.heightM >= 6 && b.heightM <= 34));
+  assert.equal(blocks.filter((b) => b.code).length, campus.buildingCode.filter(Boolean).length);
+  assert.deepEqual(Object.keys(campus), Object.keys(JSON.parse(read('data/campus.json'))));
+});
+
+test('glow mixes toward red by intensity', () => {
+  assert.equal(mixColor('#000000', '#ff4d3d', 0), 'rgb(0, 0, 0)');
+  assert.equal(mixColor('#000000', '#ff4d3d', 1), 'rgb(255, 77, 61)');
+  assert.equal(mixColor('#000000', '#ff4d3d', 2), 'rgb(255, 77, 61)', 'clamped');
+});
+
+test('drawGlow draws the chosen building and says so', () => {
+  const campus = JSON.parse(read('data/campus.json'));
+  const blocks = campusBlocks(campus);
+  const code = blocks.find((b) => b.code).code;
+  const basemap = { ...BASEMAP, blocks, palette: LIGHT_PALETTE, edgeWidth: 1 };
+  const ctx = { ...stubCtx(), transform: () => {} };
+  assert.equal(drawGlow(ctx, { chosen: code }, basemap, CENTRE, PEEK), true);
+  assert.ok(ctx.calls.some((c) => c[0] === 'fill'));
+  const none = { ...stubCtx(), transform: () => {} };
+  assert.equal(drawGlow(none, { chosen: 'no such code' }, basemap, CENTRE, PEEK), false);
+  assert.equal(none.calls.length, 0, 'nothing lit, nothing drawn');
 });

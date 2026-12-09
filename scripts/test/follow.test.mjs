@@ -185,9 +185,10 @@ test('the watch stays coarse and refuses a cached fix', () => {
   // maximumAge 0 on the watch, because a minute-old position is precisely the
   // staleness being removed: 78 m of walking at WALK_MPM, nearly two FOLLOW_M.
   assert.match(start, /maximumAge: 0/);
-  // And 60 s kept on the boot fix, where a cached position buys a first answer
-  // sooner and the student has not walked anywhere yet.
+  // The boot fix samples a high accuracy watch with no cache, and keeps a
+  // coarse one-shot that may use a 60 s cached position as its fallback.
   const boot = LOCATION.slice(LOCATION.indexOf('export function locate('));
+  assert.match(boot, /enableHighAccuracy: true, timeout: FIX_TIMEOUT_MS, maximumAge: 0/);
   assert.match(boot, /enableHighAccuracy: false, timeout: FIX_TIMEOUT_MS, maximumAge: 60000/);
 });
 

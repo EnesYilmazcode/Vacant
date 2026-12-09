@@ -1,0 +1,12 @@
+{
+  "_doc": "Hand-supplied meeting windows for courses the class search publishes wrong. build-index.mjs moves every meeting of the named course in the named term onto this window before sessions are built. Every entry MUST carry a reason. Delete an entry once the class search publishes the right dates.",
+  "overrides": [
+    {
+      "course": "GENED 1201",
+      "term": "1268",
+      "startDate": "2026-08-25",
+      "endDate": "2026-10-12",
+      "reason": "Published as full term (session 1, 2026-08-25 to 2026-12-09), but the GE Launch Seminar meets in the first half of the term only. Reported by a student 2026-12-09 after its rooms read busy while empty. End date is the 7W1 boundary."
+    }
+  ]
+}

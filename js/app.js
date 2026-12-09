@@ -77,6 +77,7 @@ import {
   clampView,
   createFrameLoop,
   drawFrame,
+  drawGlow,
   drawPin,
   drawTarget,
   drawYou,
@@ -86,6 +87,7 @@ import {
   panBy,
   pixelsPerGridFor,
   unproject,
+  watchScheme,
   zoomBy,
 } from './map.js';
 import { bandFor, capFor, floorFor, lowPxFor, openAt, restPxFor, sheetAfterDrag, sideFor } from './sheet.js';
@@ -393,10 +395,13 @@ function render(now) {
   if (state.selected && state.campus) {
     const b = state.buildings?.[state.selected.building];
     const target = b ? toGrid([b.lon, b.lat], state.campus) : null;
+    // The room's building as a solid red block; the flat outline only when the
+    // map has no block for that code.
+    const lit = drawGlow(ctx, { chosen: state.selected.building }, state.basemap, state.view, vp);
     drawTarget(
       ctx,
       {
-        footprint: footprintFor(state.campus, state.selected.building, target),
+        footprint: lit ? null : footprintFor(state.campus, state.selected.building, target),
         from: you,
         to: target,
       },
@@ -3611,6 +3616,10 @@ async function boot() {
       const shorter = Math.min(window.innerWidth, window.innerHeight) || 390;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       state.basemap = buildBasemap(campus, pixelsPerGridFor(campus, shorter, dpr));
+      watchScheme((palette) => {
+        state.basemap = buildBasemap(campus, pixelsPerGridFor(campus, shorter, dpr), palette);
+        frames.wake();
+      });
       // The first frame with anything to draw on it. render() paints nothing and
       // asks for nothing while state.basemap is null, so without this the map
       // stays black until the next tap.

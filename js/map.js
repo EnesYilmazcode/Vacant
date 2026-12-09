@@ -1,4 +1,4 @@
-// Draw campus on a canvas, dark, from data/campus.json.
+// Draw campus on a canvas from data/campus.json, buildings as 3D blocks.
 //
 // The basemap is rendered ONCE into an offscreen canvas and then blitted with a
 // transform every frame. There are about 1,500 paths on screen; re-stroking
@@ -26,13 +26,21 @@ import { aspect, decodeFeature, decodeShape } from './campus.js';
 
 // Dark, because the app is used at night and in stairwells, and because the map
 // is the surface of the app rather than a panel inside it.
+//
+// Buildings are drawn as extruded blocks, so each has two wall shades (facing
+// west, facing east) and a roof. The lit set swaps those for the red ones.
 export const PALETTE = {
-  bg: '#0b0d10',
-  landscape: '#131e18',
-  water: '#0c1f2b',
-  street: '#1d2530',
-  building: '#28313d',
-  buildingEdge: '#3a4653',
+  bg: '#07090c',
+  landscape: '#0a0f0c',
+  water: '#0b1520',
+  street: '#10161e',
+  wallLeft: '#171e28',
+  wallRight: '#202936',
+  roof: '#2c3644',
+  edge: '#07090c',
+  litWallLeft: '#8f2a22',
+  litWallRight: '#c2382d',
+  litRoof: '#ff4d3d',
   target: '#ff4d3d',
   targetGlow: 'rgba(255, 77, 61, 0.22)',
   you: '#4cc2ff',
@@ -40,6 +48,40 @@ export const PALETTE = {
   guess: '#8b94a2',
   line: '#ff6a5a',
 };
+
+// The same map by day, for a phone set to light mode.
+export const LIGHT_PALETTE = {
+  ...PALETTE,
+  bg: '#f6f5f2',
+  landscape: '#dde7d6',
+  water: '#cddff0',
+  street: '#ffffff',
+  wallLeft: '#c3c8cf',
+  wallRight: '#d3d7dd',
+  roof: '#eceef1',
+  edge: '#f6f5f2',
+  litWallLeft: '#b8322a',
+  litWallRight: '#de4436',
+  guess: '#6b7480',
+};
+
+const LIGHT_QUERY = '(prefers-color-scheme: light)';
+
+// The palette for the scheme the device is in right now. Dark when there is no
+// window to ask, which is node.
+export function schemePalette() {
+  return globalThis.matchMedia?.(LIGHT_QUERY).matches ? LIGHT_PALETTE : PALETTE;
+}
+
+// Call onChange whenever the device flips between light and dark, so the caller
+// can rebuild the basemap. Returns the unsubscribe.
+export function watchScheme(onChange) {
+  const mq = globalThis.matchMedia?.(LIGHT_QUERY);
+  if (!mq?.addEventListener) return () => {};
+  const fn = () => onChange(schemePalette());
+  mq.addEventListener('change', fn);
+  return () => mq.removeEventListener('change', fn);
+}
 
 // The tightest view the app ever shows, and the one the raster has to support.
 // It is SMALLER than the flyover span so that choosing a duration zooms IN.
@@ -104,6 +146,185 @@ export function pixelsPerGridFor(campus, shorterCssPx, dpr, tightestSpan = SETTL
   return Math.min(ideal, cap);
 }
 
+// ------------------------------------------------------------------ blocks
+//
+// Buildings stand up as solid blocks seen from a little south of campus. There
+// is no height data, so a height is guessed from the footprint, and the roof is
+// the footprint shifted north (up the raster) by that height. Only the walls
+// that face the viewer are drawn, then the roof over them, so a block is a
+// filled silhouette. Courtyard rings and back walls are left out on purpose:
+// drawing them is what made the first attempt look hollow.
+
+// How far a metre of height moves the roof, in metres of ground. Below 1 the
+// camera is looking down more steeply than 45 degrees.
+export const LIFT = 0.8;
+
+// Shoelace area of a ring in grid units, positive when it winds
+// counter-clockwise with y pointing north.
+export function ringArea(ring) {
+  let a = 0;
+  for (let i = 0, n = ring.length; i < n; i++) {
+    const p = ring[i];
+    const q = ring[(i + 1) % n];
+    a += p[0] * q[1] - q[0] * p[1];
+  }
+  return a / 2;
+}
+
+// The outline of a building: the ring with the largest area. The rest are
+// courtyards, which a block seen from the side does not show.
+export function outerRing(rings) {
+  let best = null;
+  let bestA = -1;
+  for (const r of rings ?? []) {
+    const a = Math.abs(ringArea(r));
+    if (a > bestA) {
+      bestA = a;
+      best = r;
+    }
+  }
+  return best;
+}
+
+// Metres, from footprint area alone. Classroom buildings run taller.
+export function buildingHeightM(areaM2, classroom) {
+  const side = Math.sqrt(Math.max(0, areaM2));
+  return classroom ? Math.min(34, 10 + side / 4) : Math.min(26, 6 + side / 6);
+}
+
+// The walls a viewer south of the block can see, each a quad from the base
+// edge up to the roof edge, `lift` grid units north. A wall faces the viewer
+// when its outward normal points south; `side` says whether it also faces
+// west ('left') or east ('right'), which picks its shade. Sorted back to front.
+export function frontWalls(ring, lift) {
+  const sign = Math.sign(ringArea(ring));
+  const walls = [];
+  if (!sign) return walls;
+  for (let i = 0, n = ring.length; i < n; i++) {
+    const p = ring[i];
+    const q = ring[(i + 1) % n];
+    const dx = q[0] - p[0];
+    const dy = q[1] - p[1];
+    if (dx * sign <= 0) continue;
+    walls.push({
+      pts: [p, q, [q[0], q[1] + lift], [p[0], p[1] + lift]],
+      side: sign * dy < 0 ? 'left' : 'right',
+      y: Math.min(p[1], q[1]),
+    });
+  }
+  return walls.sort((u, v) => v.y - u.y);
+}
+
+// One building as a block, all in grid space: the walls to draw, the roof
+// over them, and the box the whole thing covers.
+export function extrude(ring, lift) {
+  const roof = ring.map((p) => [p[0], p[1] + lift]);
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const p of ring) {
+    if (p[0] < x0) x0 = p[0];
+    if (p[0] > x1) x1 = p[0];
+    if (p[1] < y0) y0 = p[1];
+    if (p[1] > y1) y1 = p[1];
+  }
+  return { walls: frontWalls(ring, lift), roof, minY: y0, box: [x0, y0, x1, y1 + lift] };
+}
+
+// Back to front: the block whose base reaches furthest south is drawn last.
+export function paintOrder(blocks) {
+  return [...blocks].sort((a, b) => b.minY - a.minY);
+}
+
+// Ground metres per grid step on each axis. A raster pixel is square in
+// metres, so y is x over the aspect.
+const metresPerGrid = (campus) => {
+  const x = ((campus.bbox[2] - campus.bbox[0]) * 85000) / campus.grid;
+  return [x, x / aspect(campus)];
+};
+
+const BLOCKS = Symbol('blocks');
+
+// Every building as a block, in paint order, decoded once per campus.
+export function campusBlocks(campus) {
+  if (!campus[BLOCKS]) {
+    const codes = Array.isArray(campus.buildingCode) ? campus.buildingCode : [];
+    const [mx, my] = metresPerGrid(campus);
+    const blocks = [];
+    (campus.layers.building ?? []).forEach((f, i) => {
+      const ring = outerRing(decodeFeature(f));
+      if (!ring || ring.length < 3) return;
+      const code = codes[i] || '';
+      const heightM = buildingHeightM(Math.abs(ringArea(ring)) * mx * my, !!code);
+      blocks.push({ code, heightM, ...extrude(ring, (heightM * LIFT) / my) });
+    });
+    Object.defineProperty(campus, BLOCKS, {
+      value: paintOrder(blocks),
+      enumerable: false,
+      configurable: true,
+    });
+  }
+  return campus[BLOCKS];
+}
+
+const hexRgb = (hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+// Two hex colours mixed, t = 0 is a and t = 1 is b.
+export function mixColor(a, b, t) {
+  const p = hexRgb(a);
+  const q = hexRgb(b);
+  const k = clamp(t, 0, 1);
+  return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * k)).join(', ')})`;
+}
+
+// The three fills for a block lit at intensity t.
+const blockColors = (palette, t) =>
+  t > 0
+    ? {
+        left: mixColor(palette.wallLeft, palette.litWallLeft, t),
+        right: mixColor(palette.wallRight, palette.litWallRight, t),
+        roof: mixColor(palette.roof, palette.litRoof, t),
+      }
+    : { left: palette.wallLeft, right: palette.wallRight, roof: palette.roof };
+
+const tracePoly = (g, pts) => {
+  g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.closePath();
+};
+
+// One block, in whatever transform puts grid space on the canvas. Runs of
+// walls with the same shade go in one path, so neighbouring quads leave no
+// antialiased seam between them.
+function drawBlock(g, block, colors, edge, edgeWidth) {
+  const { walls } = block;
+  for (let i = 0; i < walls.length; ) {
+    const side = walls[i].side;
+    g.beginPath();
+    while (i < walls.length && walls[i].side === side) tracePoly(g, walls[i++].pts);
+    g.fillStyle = colors[side];
+    g.fill('nonzero');
+    // The same colour around the run closes the hairline the roof leaves.
+    g.strokeStyle = colors[side];
+    g.lineWidth = edgeWidth;
+    g.stroke();
+  }
+  g.beginPath();
+  tracePoly(g, block.roof);
+  g.fillStyle = colors.roof;
+  g.fill('nonzero');
+  g.strokeStyle = edge;
+  g.lineWidth = edgeWidth;
+  g.stroke();
+}
+
+// Grid space onto a raster that is w by h: x east, y flipped to run down.
+const gridToRaster = (g, sx, sy, h) => g.transform(sx, 0, 0, -sy, 0, h);
+
 // One offscreen render of everything that never moves.
 //
 // The canvas is NOT square. Grid space is not square either: toGrid normalises
@@ -111,7 +332,10 @@ export function pixelsPerGridFor(campus, shorterCssPx, dpr, tightestSpan = SETTL
 // canvas compressed campus by 17% east to west, made every building 21% too
 // tall for its width, and rotated the you-to-room bearing by up to 10 degrees.
 // The x axis carries the aspect correction.
-export function buildBasemap(campus, pixelsPerGrid) {
+//
+// `palette` defaults to the device's colour scheme. When the scheme changes the
+// caller builds a new basemap; see watchScheme.
+export function buildBasemap(campus, pixelsPerGrid, palette = schemePalette()) {
   const ar = aspect(campus);
   const sx = pixelsPerGrid * ar;
   const sy = pixelsPerGrid;
@@ -126,7 +350,7 @@ export function buildBasemap(campus, pixelsPerGrid) {
   c.height = h;
   const g = c.getContext('2d');
 
-  g.fillStyle = PALETTE.bg;
+  g.fillStyle = palette.bg;
   g.fillRect(0, 0, w, h);
 
   // Grid y runs north-up; canvas y runs down.
@@ -145,18 +369,18 @@ export function buildBasemap(campus, pixelsPerGrid) {
 
   for (const f of campus.layers.landscape ?? []) {
     trace(f);
-    g.fillStyle = PALETTE.landscape;
+    g.fillStyle = palette.landscape;
     // Even-odd, so a feature's inner rings are holes rather than overpaint.
     g.fill('evenodd');
   }
 
   for (const f of campus.layers.water ?? []) {
     trace(f);
-    g.fillStyle = PALETTE.water;
+    g.fillStyle = palette.water;
     g.fill('evenodd');
   }
 
-  g.strokeStyle = PALETTE.street;
+  g.strokeStyle = palette.street;
   g.lineWidth = Math.max(1, STREET_M / metresPerPx);
   g.lineJoin = 'round';
   g.lineCap = 'round';
@@ -170,16 +394,17 @@ export function buildBasemap(campus, pixelsPerGrid) {
     }
   }
 
-  g.lineWidth = Math.max(0.5, EDGE_M / metresPerPx);
-  for (const f of campus.layers.building ?? []) {
-    trace(f);
-    g.fillStyle = PALETTE.building;
-    g.fill('evenodd');
-    g.strokeStyle = PALETTE.buildingEdge;
-    g.stroke();
-  }
+  // The blocks are drawn in grid units, so the edge is too: EDGE_M of ground
+  // as grid steps, never under half a raster pixel.
+  const blocks = campusBlocks(campus);
+  const edgeWidth = Math.max(0.5, EDGE_M / metresPerPx) / Math.sqrt(sx * sy);
+  g.save();
+  gridToRaster(g, sx, sy, h);
+  const plain = blockColors(palette, 0);
+  for (const block of blocks) drawBlock(g, block, plain, palette.edge, edgeWidth);
+  g.restore();
 
-  return { canvas: c, sx, sy, width: w, height: h, size: h, metresPerPx };
+  return { canvas: c, sx, sy, width: w, height: h, size: h, metresPerPx, palette, blocks, edgeWidth };
 }
 
 // Where we are looking, and how hard we are zoomed. `span` is the fraction of
@@ -391,23 +616,82 @@ export function footprintFor(campus, buildingCode, gridPt) {
 
 // ------------------------------------------------------------------ drawing
 
-// Draw one frame. Everything that moves is a transform on a single drawImage.
-export function drawFrame(ctx, basemap, view, viewport) {
-  const { width, height, dpr = 1 } = viewport;
-  ctx.save();
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = PALETTE.bg;
-  ctx.fillRect(0, 0, width, height);
+// The palette the basemap was drawn in, so overlays match it.
+const paletteOf = (basemap) => basemap.palette ?? PALETTE;
 
+// Puts the basemap's raster pixels where the camera says. Expects the
+// transform to be at the device pixel ratio already.
+function cameraTransform(ctx, basemap, view, viewport) {
   const scale = viewScale(basemap, view, viewport);
   ctx.translate(paneOf(viewport) / 2, bandOf(viewport) / 2);
   ctx.rotate(view.rotation);
   ctx.scale(scale, scale);
   ctx.translate(-view.cx * basemap.sx, -(basemap.height - view.cy * basemap.sy));
+}
+
+// Draw one frame. Everything that moves is a transform on a single drawImage.
+export function drawFrame(ctx, basemap, view, viewport) {
+  const { width, height, dpr = 1 } = viewport;
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = paletteOf(basemap).bg;
+  ctx.fillRect(0, 0, width, height);
+
+  cameraTransform(ctx, basemap, view, viewport);
 
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(basemap.canvas, 0, 0);
   ctx.restore();
+}
+
+const boxesMeet = (a, b) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3];
+
+// The blocks to repaint for a lit set, as indexes into basemap.blocks in paint
+// order: every lit block, and every block in front of one that could cover it,
+// and in front of those in turn. Repainting a lit block alone would draw it
+// over the buildings that stand south of it.
+export function glowSet(blocks, lit) {
+  const out = [];
+  let first = -1;
+  for (let i = 0; i < blocks.length; i++) {
+    if (lit(blocks[i])) {
+      if (first < 0) first = i;
+      out.push(i);
+    } else if (first >= 0 && out.some((j) => boxesMeet(blocks[j].box, blocks[i].box))) {
+      out.push(i);
+    }
+  }
+  return out;
+}
+
+// Free buildings, glowing. `codes` maps a building code to how lit it is, 0 to
+// 1, and `chosen` is the code drawn at full red whatever `codes` says. Each
+// lit block is redrawn over the frame in red mixed by its intensity, along
+// with whatever stands in front of it, so it stays a solid block in its place.
+// Uses the extrusions cached on the basemap, so a frame costs a few paths.
+// Returns true when `chosen` was found and drawn.
+export function drawGlow(ctx, { codes = null, chosen = null } = {}, basemap, view, viewport) {
+  const blocks = basemap.blocks;
+  if (!blocks?.length) return false;
+  const level = (b) => (b.code && b.code === chosen ? 1 : b.code ? (codes?.get(b.code) ?? 0) : 0);
+  const order = glowSet(blocks, (b) => level(b) > 0);
+  if (!order.length) return false;
+
+  const palette = paletteOf(basemap);
+  const dpr = viewport.dpr ?? 1;
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cameraTransform(ctx, basemap, view, viewport);
+  gridToRaster(ctx, basemap.sx, basemap.sy, basemap.height);
+  ctx.lineJoin = 'round';
+  let found = false;
+  for (const i of order) {
+    const t = level(blocks[i]);
+    if (t >= 1 && blocks[i].code === chosen) found = true;
+    drawBlock(ctx, blocks[i], blockColors(palette, t), palette.edge, basemap.edgeWidth);
+  }
+  ctx.restore();
+  return found;
 }
 
 // The head on the walk line, in SCREEN pixels so it holds at any zoom, and its
@@ -539,7 +823,7 @@ export function drawYou(ctx, { at, accuracyM = 0, guess = false }, basemap, view
   ctx.fillStyle = PALETTE.you;
   ctx.fill();
   ctx.lineWidth = 2.5;
-  ctx.strokeStyle = PALETTE.bg;
+  ctx.strokeStyle = paletteOf(basemap).bg;
   ctx.stroke();
   ctx.restore();
 }
@@ -558,7 +842,7 @@ export function drawPin(ctx, { at }, basemap, view, viewport) {
   ctx.fill();
   ctx.beginPath();
   ctx.arc(x, y, 6, 0, Math.PI * 2);
-  ctx.fillStyle = PALETTE.bg;
+  ctx.fillStyle = paletteOf(basemap).bg;
   ctx.fill();
   ctx.lineWidth = 3;
   ctx.strokeStyle = PALETTE.target;

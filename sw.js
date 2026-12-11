@@ -14,7 +14,9 @@
 // the same evening when the Room Matrix file started carrying two weeks, 7,279
 // gzipped bytes more. The shell then grew 1,615 for the libraries outside
 // finals week: on the buildings screen every night, and in the empty answer.
-// Shell 212,160 bytes, data 123,972.
+// It grew 3,600 more on 2026-12-09 for the map's buildings standing up as
+// blocks, nearly all of it js/map.js.
+// Shell 215,760 bytes, data 123,972.
 // Run it exactly as written, through the pipe. `gzip -9 -c <file>` with the
 // name as an argument stores each basename in the gzip FNAME header and reads
 // 176 bytes higher across these seventeen files, which is most of a percent of

@@ -4411,3 +4411,25 @@ sees would put one student's access behind a public page. If availability is
 wanted, the route is to ask University Libraries for a read-only feed (room,
 start, end, nothing about who), as the ROOM BLOCK entry proposes for Student
 Life.
+
+## 2026-12-09  Location asks for high accuracy
+
+**Decided.** The boot fix and the watch both set `enableHighAccuracy: true`,
+reversing the 2026-09 choice to keep it off. Students reported bad locations:
+without it phones answer from wifi and cell towers, often hundreds of metres
+off indoors, and the boot fix took a cached position up to a minute old. Walk
+minutes are only as right as the origin they start from.
+
+**The boot fix samples.** `locate()` opens a high accuracy watch with
+`maximumAge: 0` beside a coarse one-shot. A reading within `GOOD_FIX_M`
+(25 m) answers at once; otherwise the tightest reading seen by `SAMPLE_MS`
+(5 s) wins, still inside the 8 s watchdog. If the GPS times out or is
+unavailable, the coarse reading stands. The watch is always cleared.
+
+**The watch drops loose readings.** `looseFix()` in js/state.js throws away a
+reading more than twice as loose as the current origin and past 50 m, unless
+the current one is older than `LOOSE_HOLD_MS` (60 s). The hold has to outlast
+`FOLLOW_MS`, or the throttle would never let a fix reach it.
+
+**Cost.** Battery while the page is visible. The watch still stops when the page
+is hidden and never runs on a picked building.

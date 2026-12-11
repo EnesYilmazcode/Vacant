@@ -1,62 +1,68 @@
-// Deterministic room-day calendar rendering. Live application state is supplied
-// by the controller so closed, unknown, future, and current days are testable.
-import { classesOn } from './day.js';
-import { clock } from './state.js';
-import { hourLabel } from './room-timeline.js';
+// One room's day as a calendar: an hour grid, classes as neutral blocks, free
+// stretches as red ones, and a line at now. Pure markup from explicit inputs.
+import { blocksOn, classesOn, freeStretches } from './day.js';
+import { timeBare } from './state.js';
 
-export const HOUR_PX = 46;
+export const HOUR_PX = 64;
+const TOP = 10;
+const MIN_BLOCK = 24;
 
-const SHORT_DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const SHORT_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const escapeHtml = (value) => String(value ?? '').replace(
+const esc = (value) => String(value ?? '').replace(
   /[&<>"]/g,
-  (character) => `&${{ '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot' }[character]};`,
+  (c) => `&${{ '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot' }[c]};`,
 );
 
-export function dayGridHtml(room, buildingName, date, schedule, { hours, nowMin, isToday }) {
-  const label = `${SHORT_DAY[date.getDay()]}, ${SHORT_MONTH[date.getMonth()]} ${date.getDate()}`;
-  const head = `<div class="dnav">
-      <button type="button" class="dstep" data-day="-1" aria-label="Previous day">
-        <svg class="ico flip" aria-hidden="true"><use href="#i-chev"/></svg></button>
-      <span>${escapeHtml(label)}</span>
-      <button type="button" class="dstep" data-day="1" aria-label="Next day">
-        <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
-    </div>`;
+export const hourLabel = (h) => (h % 24 === 12 ? '12 PM' : `${h % 12 || 12} ${h % 24 < 12 ? 'AM' : 'PM'}`);
 
-  if (hours === null) return `${head}<p class="unknown">${escapeHtml(buildingName)} is closed.</p>`;
+// Which hours the grid shows. Today starts an hour before now; another day
+// starts at seven or at the first thing on it, whichever is earlier.
+export function gridHours({ hours, classes, nowMin, isToday }) {
+  const opens = Array.isArray(hours) ? hours[0] : Infinity;
+  const first = Math.min(opens, ...classes.map((c) => c.from));
+  const last = Math.max(Array.isArray(hours) ? hours[1] : 0, ...classes.map((c) => c.to), 22 * 60);
+  const end = Math.min(24, Math.ceil(last / 60));
+  const start = isToday
+    ? Math.max(Math.min(7, Math.floor(first / 60)), Math.min(Math.floor(nowMin / 60) - 1, end - 4))
+    : Math.min(7, Number.isFinite(first) ? Math.floor(first / 60) : 7);
+  return { start: Math.max(0, start), end };
+}
 
-  const classes = classesOn(room, date, schedule.sessions, schedule.courses);
-  const doors = Array.isArray(hours);
-  if (!doors && !classes.length) {
-    return `${head}<p class="unknown">No class today, and no published hours.</p>`;
-  }
-
-  const first = Math.min(...(doors ? [hours[0]] : []), ...classes.map((item) => item.from));
-  const last = Math.max(...(doors ? [hours[1]] : []), ...classes.map((item) => item.to));
-  const top = Math.floor(first / 60) * 60;
-  const end = Math.ceil(last / 60) * 60;
-  const span = Math.max(60, end - top);
-  const percent = (minute) => ((minute - top) / span) * 100;
+// `closed` is a sentence when the whole day is shut (a holiday, finals, a
+// locked building); the grid then holds one block saying so.
+export function dayGridHtml(room, date, schedule, { hours, nowMin, isToday, closed = null }) {
+  const classes = closed ? [] : classesOn(room, date, schedule.sessions, schedule.courses);
+  const { start, end } = gridHours({ hours: closed ? null : hours, classes, nowMin, isToday });
+  const y = (min) => TOP + ((min - start * 60) / 60) * HOUR_PX;
+  const lo = start * 60;
+  const hi = end * 60;
 
   const marks = [];
-  for (let minute = top; minute <= end; minute += 60) {
-    marks.push(`<li style="top:${percent(minute).toFixed(3)}%"><span>${escapeHtml(hourLabel(minute))}</span></li>`);
+  for (let h = start; h <= end; h++) {
+    marks.push(`<span class="g-h" style="top:${y(h * 60) - 8}px">${hourLabel(h)}</span>`,
+      `<span class="g-l" style="top:${y(h * 60)}px"></span>`);
   }
 
-  const blocks = classes.map((item) => {
-    const height = percent(item.to) - percent(item.from);
-    const name = item.course ?? 'In use';
-    const when = `${clock(item.from)} - ${clock(item.to)}`;
-    return `<div class="blk${height < 4.5 ? ' tight' : ''}" style="top:${percent(item.from).toFixed(3)}%;height:${height.toFixed(3)}%"
-      aria-label="${escapeHtml(`${name}, ${when}`)}"><b>${escapeHtml(name)}</b><span>${escapeHtml(when)}</span></div>`;
-  });
+  const box = (from, to, kind, title, time) => {
+    const a = Math.max(from, lo);
+    const z = Math.min(to, hi);
+    if (z <= a) return '';
+    const top = y(a) + 2;
+    const height = Math.max(MIN_BLOCK, y(z) - y(a) - 4);
+    return `<div class="g-b ${kind}" style="top:${top}px;height:${height}px"><b>${esc(title)}</b>${time ? `<span>${esc(time)}</span>` : ''}</div>`;
+  };
 
-  const nowLine = isToday && nowMin >= top && nowMin <= end
-    ? `<div class="nowline" style="top:${percent(nowMin).toFixed(3)}%" aria-hidden="true"></div>`
+  const blocks = [];
+  if (closed) {
+    blocks.push(box(lo, hi, 'shut', closed, ''));
+  } else {
+    for (const c of classes) blocks.push(box(c.from, c.to, 'cls', c.course ?? 'Booked', `${timeBare(c.from)} to ${timeBare(c.to)}`));
+    for (const [s, e] of freeStretches(blocksOn(room, date, schedule.sessions), hours)) {
+      blocks.push(box(s, e, 'free', 'Free', `${timeBare(s)} to ${timeBare(e)}`));
+    }
+  }
+
+  const now = isToday && nowMin >= lo && nowMin <= hi
+    ? `<div class="g-now" style="top:${y(nowMin)}px" aria-hidden="true"></div>`
     : '';
-  const pixels = Math.round((span / 60) * HOUR_PX);
-  return `${head}<div class="day" style="height:${pixels}px;--hours:${span / 60}">
-      <ul class="hrs">${marks.join('')}</ul>
-      <div class="cols">${blocks.join('')}${nowLine}</div>
-    </div>`;
+  return `<div class="grid" style="height:${y(hi) + 24}px">${marks.join('')}${blocks.join('')}${now}</div>`;
 }

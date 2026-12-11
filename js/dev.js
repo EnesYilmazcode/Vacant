@@ -235,18 +235,10 @@ function paintOut(out) {
   if (!r.rankable) {
     const why = r.refused ? `refuses: ${r.refused}` : 'refuses to rank';
     lines.push(`<span class="warn">${why}</span>  ${r.heading ?? ''}`);
-  } else if (!r.scheduled) {
-    lines.push('<span class="warn">outside scheduled hours</span>, so it shows buildings');
+  } else if (!r.top.length) {
+    lines.push('no room free on the home panel');
   } else {
-    if (r.total == null) {
-      lines.push('no ranked answer on screen yet');
-    } else {
-      lines.push(`asking for <b>${r.duration}</b>, <b>${r.total}</b> rooms free`);
-    }
-    for (const t of r.top) {
-      const window = t.hoursKnown ? `${t.usable} min` : 'hours unknown';
-      lines.push(`  ${t.id}  ${t.walk} min walk  ${window}  ${t.name}`);
-    }
+    for (const t of r.top) lines.push(`  ${t.id}  ${t.walk} min walk  ${t.usable} min usable  ${t.name}`);
   }
   out.innerHTML = lines.join('\n');
 }

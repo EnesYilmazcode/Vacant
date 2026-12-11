@@ -212,22 +212,22 @@ export function initFirstRun(options = {}) {
   return reconsider();
 }
 
-// The app is ready when it says it is. app.js puts `ready` on the question
-// screen at the moment it can answer, so that class is the signal rather than a
+// The app is ready when it says it is. app.js puts `ready` on the home screen
+// at the moment it can answer, so that class is the signal rather than a
 // timer, which would race a cold phone on LTE.
 function onReady(doc, run) {
-  const ask = doc.getElementById('ask');
-  if (!ask) return;
-  if (ask.classList.contains('ready')) {
+  const home = doc.getElementById('home');
+  if (!home) return;
+  if (home.classList.contains('ready')) {
     run();
     return;
   }
   const observer = new MutationObserver(() => {
-    if (!ask.classList.contains('ready')) return;
+    if (!home.classList.contains('ready')) return;
     observer.disconnect();
     run();
   });
-  observer.observe(ask, { attributes: true, attributeFilter: ['class'] });
+  observer.observe(home, { attributes: true, attributeFilter: ['class'] });
 }
 
 // Asked once, and nothing branches on the answer. Safari grants it silently for

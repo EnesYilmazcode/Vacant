@@ -14,7 +14,11 @@
 // the same evening when the Room Matrix file started carrying two weeks, 7,279
 // gzipped bytes more. The shell then grew 1,615 for the libraries outside
 // finals week: on the buildings screen every night, and in the empty answer.
-// Shell 212,160 bytes, data 123,972.
+// It grew 3,600 more on 2026-12-09 for the map's buildings standing up as
+// blocks, nearly all of it js/map.js. The redesign of 2026-12-11 cut it by a
+// third: the duration buttons, directions and the old timeline went, Public Sans
+// replaced Geist.
+// Shell 142,825 bytes, data 123,972.
 // Run it exactly as written, through the pipe. `gzip -9 -c <file>` with the
 // name as an argument stores each basename in the gzip FNAME header and reads
 // 176 bytes higher across these seventeen files, which is most of a percent of
@@ -152,20 +156,8 @@ const PHOTO = /\/data\/photos\/[^/]+\.webp$/;
 // to press, which is worse than a blank one: a blank screen is at least legibly
 // broken.
 //
-// The shell grew 5,055 for the words of a walk. 3,037 is js/directions.js, and
-// the remaining 2,018 is the button, the list it fills and the one paragraph in
-// index.html that holds the key, empty.
-//
-// Nothing was added to the DATA for it, which is the point: the steps are
-// fetched from Google on a tap, for the one building a reader has already
-// chosen, and are never cached. The walk the app quotes is still measured over
-// the graph that is cached, so a phone with no signal loses the words and keeps
-// every number.
-//
-// js/directions.js is precached even though it cannot work offline. It has to
-// be: js/app.js imports it at the top, and install resolving without it would
-// leave an app that fails to evaluate on a missing import -- the exact failure
-// the paragraph above this one records.
+// The shell lost js/directions.js, the card and its photograph code in the
+// redesign that put the best room on the map, and gained js/search.js.
 //
 // js/dev.js is deliberately absent. js/app.js reaches it through import() only
 // when ?dev=1 asks for it, so a student who never asks never downloads it.
@@ -174,19 +166,15 @@ const SHELL_ASSETS = [
   SHELL_DOC,
   SCOPE + 'js/app.js',
   SCOPE + 'js/buildings.js',
-  SCOPE + 'js/card-photo.js',
   SCOPE + 'js/campus.js',
-  SCOPE + 'js/claim.js',
   SCOPE + 'js/data-loader.js',
   SCOPE + 'js/day.js',
-  SCOPE + 'js/directions.js',
   SCOPE + 'js/engine.js',
   SCOPE + 'scripts/lib/club-occupancy.mjs',
   SCOPE + 'js/map.js',
-  SCOPE + 'js/navigation.js',
   SCOPE + 'js/route.js',
-  SCOPE + 'js/room-timeline.js',
   SCOPE + 'js/room-calendar.js',
+  SCOPE + 'js/search.js',
   SCOPE + 'js/pwa.js',
   SCOPE + 'js/install.js',
   SCOPE + 'js/location.js',
@@ -200,7 +188,7 @@ const SHELL_ASSETS = [
   SCOPE + 'apple-touch-icon.png',
   SCOPE + 'favicon.ico',
   SCOPE + 'icons/icon-192.png',
-  SCOPE + 'fonts/geist-latin-wght.woff2',
+  SCOPE + 'fonts/public-sans-latin-wght.woff2',
 ];
 
 // Everything the first answer needs that is not code. These live in the data

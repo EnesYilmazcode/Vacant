@@ -14,7 +14,7 @@
 
 import { toGrid, toLonLat } from './campus.js';
 import { overlayForDate } from '../scripts/lib/club-occupancy.mjs';
-import { blocksOn, dayClaim, dayStrip, pickBest, roomNow } from './day.js';
+import { STRIP_FROM, STRIP_TO, blocksOn, dayClaim, dayStrip, pickBest, roomNow } from './day.js';
 import { activeSessions, calendarOn, distanceMetres, walkMetres, walkMinutes } from './engine.js';
 import { createRouter, decodeWalkGraph } from './route.js';
 // The deadline every request on the path to a first answer shares.
@@ -293,13 +293,33 @@ function scheduleFor(date, classesSuspended = false) {
 const schedDate = (d) => standInDate(d, state.classRooms, state.current);
 const finalsWeek = (d) => isoDate(schedDate(d)) !== isoDate(d);
 
-// A room row's day, drawn: classes as blocks, closed hours shaded, a now line.
+// A room row's day, drawn: classes as blocks, closed hours shaded.
 function stripHtml(room, at) {
-  const { busy, shut, now } = dayStrip(blocksOn(room, at, state.rooms.sessions), hoursFor(room.b, at.getDay()), nowMinutes(at));
+  const { busy, shut } = dayStrip(blocksOn(room, at, state.rooms.sessions), hoursFor(room.b, at.getDay()), nowMinutes(at));
   const seg = (cls, [a, z]) => `<i class="${cls}" style="left:${(a * 100).toFixed(2)}%;width:${((z - a) * 100).toFixed(2)}%"></i>`;
-  return `<span class="strip" aria-hidden="true">${shut.map((x) => seg('x', x)).join('')}${busy.map((x) => seg('c', x)).join('')}${
-    now == null ? '' : `<b style="left:${(now * 100).toFixed(2)}%"></b>`}</span>`;
+  return `<span class="strip" aria-hidden="true">${shut.map((x) => seg('x', x)).join('')}${busy.map((x) => seg('c', x)).join('')}</span>`;
 }
+
+// One now line down a whole list, through every strip at the same minute.
+function nowLine(box) {
+  box.querySelector(':scope > .nowline')?.remove();
+  const strips = box.querySelectorAll('.strip');
+  if (!strips.length) return;
+  const m = nowMinutes(clockNow());
+  if (m < STRIP_FROM || m > STRIP_TO) return;
+  const frame = box.getBoundingClientRect();
+  const first = strips[0].getBoundingClientRect();
+  const last = strips[strips.length - 1].getBoundingClientRect();
+  if (!first.width) return;
+  const el = document.createElement('i');
+  el.className = 'nowline';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.left = `${first.left - frame.left + box.scrollLeft + ((m - STRIP_FROM) / (STRIP_TO - STRIP_FROM)) * first.width}px`;
+  el.style.top = `${first.top - frame.top + box.scrollTop - 8}px`;
+  el.style.height = `${last.bottom - first.top + 16}px`;
+  box.append(el);
+}
+const nowLines = () => ['rows', 'hits', 'b-rows'].forEach((id) => nowLine($(id)));
 
 // The walk to a building from wherever the origin is, in minutes.
 const walkCache = new Map();
@@ -411,14 +431,14 @@ function paintHome() {
 
   if (best.length) {
     const [top, ...alts] = best;
-    rows.push(`<button type="button" class="row best" data-room="${esc(top.id)}">
+    rows.push(`<button type="button" class="row best ws" data-room="${esc(top.id)}">
       <span class="n rn">${roomNameHtml(top.id)}</span>
-      <span class="u">till ${timeOf(top.status.until)}</span>
+      <span class="u">${timeOf(top.status.until)}</span>
       <span class="w">${top.walk} min</span>${stripHtml(state.rooms.rooms[top.id], at)}</button>`);
     for (const r of alts) {
-      rows.push(`<button type="button" class="row alt" data-room="${esc(r.id)}">
+      rows.push(`<button type="button" class="row alt ws" data-room="${esc(r.id)}">
         <span class="n rn">${roomNameHtml(r.id)}</span>
-        <span class="u">till ${timeOf(r.status.until)}</span>
+        <span class="u">${timeOf(r.status.until)}</span>
         <span class="w">${r.walk} min</span>${stripHtml(state.rooms.rooms[r.id], at)}</button>`);
     }
     target({ id: top.id, building: top.building });
@@ -452,6 +472,7 @@ function paintHome() {
   for (const el of list.querySelectorAll('[data-code]')) el.onclick = () => openBuilding(el.dataset.code);
   list.querySelector('[data-act="pick"]')?.addEventListener('click', openPick);
   measurePanel();
+  nowLine(list);
   settle();
   if (best.length) frame(best[0].building);
 }
@@ -538,7 +559,7 @@ function paintSearch() {
   }
   for (const r of roomHits) {
     const free = state.rankable && r.status.kind === 'free';
-    html.push(`<button type="button" class="hit room" data-room="${esc(r.id)}">
+    html.push(`<button type="button" class="hit room ws" data-room="${esc(r.id)}">
       <span class="n rn">${roomNameHtml(r.id)}</span>
       <span class="s${free ? ' hot' : ''}">${state.rankable ? esc(roomPhrase(r.status)) : ''}</span>${stripHtml(state.rooms.rooms[r.id], schedDate(now))}</button>`);
   }
@@ -556,6 +577,7 @@ function paintSearch() {
   const box = $('hits');
   box.innerHTML = html.join('');
   for (const el of box.querySelectorAll('[data-room]')) el.onclick = () => openRoom(el.dataset.room);
+  nowLine(box);
   for (const el of box.querySelectorAll('[data-code]')) {
     el.onclick = () => (state.picking ? pickBuilding(el.dataset.code) : openBuilding(el.dataset.code));
   }
@@ -605,8 +627,8 @@ function paintBuilding() {
 
   const html = rooms.map((r) => {
     const free = state.rankable && r.status.kind === 'free';
-    return `<button type="button" class="hit num${free ? '' : ' dim'}" data-room="${esc(r.id)}">
-      <span class="n">${esc(r.n)}</span><span class="s${free ? ' hot' : ''}">${state.rankable ? esc(roomPhrase(r.status)) : ''}</span>${stripHtml(state.rooms.rooms[r.id], schedDate(now))}</button>`;
+    return `<button type="button" class="hit num ws${free ? '' : ' dim'}" data-room="${esc(r.id)}">
+      <span class="n">${esc(r.n)}</span>${stripHtml(state.rooms.rooms[r.id], schedDate(now))}</button>`;
   });
   const study = state.study.find((s) => s.b === code && !state.counts?.[code]);
   if (study) {
@@ -620,6 +642,7 @@ function paintBuilding() {
   const box = $('b-rows');
   box.innerHTML = html.join('');
   for (const el of box.querySelectorAll('[data-room]')) el.onclick = () => openRoom(el.dataset.room);
+  nowLine(box);
 }
 
 // ---------------------------------------------------------------- room
@@ -1249,6 +1272,7 @@ window.addEventListener('DOMContentLoaded', () => {
     remPx = 0;
     document.body.classList.toggle('nomap', state.screen !== 'home' && !desktop());
     measurePanel();
+    nowLines();
     frames.wake();
   });
 

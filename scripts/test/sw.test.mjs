@@ -174,7 +174,7 @@ test('js/dev.js is reached through import(), which is what keeps it out of the g
 
 test('install precaches and does not skip waiting', () => {
   const install = sw.slice(sw.indexOf("addEventListener('install'"), sw.indexOf("addEventListener('activate'"));
-  assert.ok(install.includes('addAll(SHELL_ASSETS)'));
+  assert.ok(install.includes("addAll(SHELL_ASSETS.map((url) => new Request(url, { cache: 'reload' })))"));
   // A worker that takes over a live page can hand a new data shape to page JS
   // loaded to read the old one, so the page has to ask for it.
   assert.equal(install.includes('skipWaiting'), false);

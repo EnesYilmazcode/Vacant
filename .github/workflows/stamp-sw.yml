@@ -1,0 +1,41 @@
+# Every push to main gets a fresh service worker cache name, so installed
+# phones drop the old app instead of serving it from cache forever. On
+# 2026-12-11 four hand-pushed deploys skipped scripts/stamp-sw.mjs and phones
+# kept the previous screens. A bot push does not fire `on: push`, so the
+# stamp commit below cannot loop.
+name: Stamp the service worker
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stamp-sw
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stamp and commit
+        run: |
+          set -euo pipefail
+          node scripts/stamp-sw.mjs
+          if git diff --quiet -- sw.js; then
+            echo "Already stamped."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stamp the service worker" -- sw.js
+          git pull --rebase origin main
+          git push origin HEAD:main

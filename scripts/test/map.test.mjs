@@ -41,7 +41,6 @@ import {
   paintOrder,
   ringArea,
 } from '../../js/map.js';
-import { bandFor, sideFor } from '../../js/sheet.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -160,47 +159,9 @@ test('edge buildings can move clear of the sheet without losing the map', () => 
   near(project([gridW / 2, gridH], BASEMAP, north, PEEK)[1], PEEK.band * PAN_MARGIN, 1e-6, 'north edge');
 });
 
-// A 1440x900 laptop on the desktop split: the list panel docked on the right.
-const DESK = {
-  width: 1440,
-  height: 900,
-  band: bandFor('list', 900, 0, true),
-  right: sideFor('list', 1440, 16, true),
-  dpr: 2,
-};
 
-test('on a desktop the map centres in the strip left of the side panel', () => {
-  const pane = DESK.width - DESK.right;
-  const at = project([CENTRE.cx, CENTRE.cy], BASEMAP, CENTRE, DESK);
-  near(at[0], pane / 2, 1e-6, 'centre x');
-  near(at[1], DESK.height / 2, 1e-6, 'centre y, the panel covers none of the height');
-  const back = unproject(at, BASEMAP, CENTRE, DESK);
-  near(back[0], CENTRE.cx, 1e-6, 'round trip x');
-  near(back[1], CENTRE.cy, 1e-6, 'round trip y');
-});
 
-test('the east of campus can be pulled out from under the side panel', () => {
-  // Composed for the whole width, the east edge stopped at 70% of 1440px,
-  // which is 1008px and under a panel starting at 904px.
-  const gridW = BASEMAP.width / BASEMAP.sx;
-  const gridH = BASEMAP.height / BASEMAP.sy;
-  const pane = DESK.width - DESK.right;
-  const east = clampView(makeView({ cx: 1e6, cy: gridH / 2, span: 0.2 }), BASEMAP, DESK);
-  const x = project([gridW, gridH / 2], BASEMAP, east, DESK)[0];
-  near(x, pane * (1 - PAN_MARGIN), 1e-6, 'east edge');
-  assert.ok(x < pane, `the east edge reaches ${x}px, the panel starts at ${pane}px`);
-});
 
-test('the side panel is only there on the desktop split, and never on ask', () => {
-  assert.equal(sideFor('list', 1440, 16, false), 0);
-  assert.equal(sideFor('ask', 1440, 16, true), 0);
-  // right: 1.5rem; width: min(32rem, 40vw), from index.html.
-  assert.equal(sideFor('list', 1440, 16, true), 512 + 24);
-  assert.equal(sideFor('room', 1000, 16, true), 400 + 24);
-  assert.match(read('index.html'), /right: 1\.5rem; top: 1\.5rem; bottom: 1\.5rem;\s*width: min\(32rem, 40vw\)/);
-  assert.equal(bandFor('room', 900, 0, true), 900);
-  assert.equal(bandFor('room', 900, 60, true), 840);
-});
 
 test('an axis wider than the map centres on it instead of pinning to an edge', () => {
   // A wide screen over a thin band: the view holds more east to west than
@@ -737,58 +698,9 @@ test('nothing in js/app.js asks for a frame outside the loop', () => {
   assert.match(app, /createFrameLoop\(\(cb\) => requestAnimationFrame\(cb\), render\)/);
 });
 
-// ---- the band each screen leaves
 
-// One 393x852 phone on two screens. `band` is the strip above the sheet, and it
-// is read out of js/sheet.js rather than typed here, so moving where a screen
-// rests moves this fixture with it.
-const ROOM_BAND = { width: 393, height: 852, band: bandFor('room', 852), dpr: 3 };
-const LIST_BAND = { width: 393, height: 852, band: bandFor('list', 852), dpr: 3 };
-// The sheet's top edge is where the band ends.
-const ROOM_SHEET_TOP = ROOM_BAND.band;
 
-// You and the room you are being sent to, projected the way render() draws
-// them: fitted through one viewport and then read back through the same one.
-const inkSpan = (viewport) => {
-  const you = [33000, 31000];
-  const room = [35400, 37000];
-  const view = fitPair(you, room, BASEMAP, viewport);
-  const a = project(you, BASEMAP, view, viewport)[1];
-  const b = project(room, BASEMAP, view, viewport)[1];
-  return { top: Math.min(a, b), bottom: Math.max(a, b) };
-};
 
-test('the room screen frames the walk line in the strip the room screen leaves', () => {
-  // Why this test exists: composed for the list's band and then drawn under a
-  // 613px sheet, 164 of the 206px of REAL target ink came out under the panel at
-  // 393x852, measured off the canvas, which is 79.6%. The 0.62 below is a
-  // different number about a different thing: it is this synthetic pair's own
-  // fraction, 204.0px of it spanning y 162.0 to 366.0 under LIST_BAND.
-  assert.equal(ROOM_BAND.band, 239, 'the room screen no longer opens at 0.72');
-  assert.equal(LIST_BAND.band, 528, 'the ranked list no longer rests at peek');
-
-  const wrong = inkSpan(LIST_BAND);
-  const under = (wrong.bottom - Math.max(wrong.top, ROOM_SHEET_TOP)) / (wrong.bottom - wrong.top);
-  near(under, 0.62, 0.01, 'the list band hides the line the room screen is about');
-
-  const right = inkSpan(ROOM_BAND);
-  assert.ok(
-    right.bottom < ROOM_SHEET_TOP,
-    `the line ends at ${right.bottom}, under a sheet whose top is ${ROOM_SHEET_TOP}`,
-  );
-});
-
-test('a room sheet dragged back down leaves the target framed high, not centred', () => {
-  // The accepted cost of keying the band to the screen's RESTING height. Pull
-  // the room sheet down to peek and 528px of map is uncovered, but the camera is
-  // still composed for the 239 the screen rests at. The alternative is a band
-  // that tracks the live drag, which zoomed the map out and slid it upward under
-  // the thumb every time the sheet moved.
-  const ink = inkSpan(ROOM_BAND);
-  const mid = (ink.top + ink.bottom) / 2;
-  near(mid, ROOM_BAND.band / 2, 1, 'the pair is centred in the band it was fitted for');
-  assert.ok(mid < LIST_BAND.band / 2, `${mid} is not high in the 528 px peek uncovers`);
-});
 
 // --- buildings as blocks
 

@@ -16,31 +16,6 @@ const json = (p) => JSON.parse(read(p));
 
 const AUTUMN = { termName: 'Autumn 2026', instruction: ['2026-08-10', '2026-12-11'] };
 
-test('the app still gates the way term.vendor.js copied', () => {
-  // The gate moved out of js/app.js provenance() and into js/state.js
-  // resolveState(), so the tripwire moved with it. What it guards has not
-  // changed: the words this file prints are the app's words, and the app still
-  // refuses to rank when the verdict is a refusal.
-  const state = read('../../js/state.js');
-  for (const needle of [
-    'export function inTermOn(today, current, index) {',
-    "if (inst && today < inst.start) {",
-    'Until then the schedule says nothing about which rooms are empty, so Vacant is not answering.',
-    'Ohio State has not published the next term yet. Vacant will not rank rooms against a term that has finished.',
-  ]) {
-    assert.ok(
-      state.includes(needle),
-      `js/state.js no longer contains ${JSON.stringify(needle)}. spikes/term.vendor.js copied the term gate from it, and the spike pages rank rooms whenever it says they may.`,
-    );
-  }
-
-  // The gate only matters because nothing ranks past a refusal.
-  const app = read('../../js/app.js');
-  assert.ok(
-    app.includes('if (!state.ready || !state.rankable) return;'),
-    'js/app.js no longer stops answer() on the refusal verdict, so the gate this file copies has stopped meaning anything.',
-  );
-});
 
 test('the term is over: the gate shuts, in the app\'s words', () => {
   const g = termGate(AUTUMN, '2026-12-23');

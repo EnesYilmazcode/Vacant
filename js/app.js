@@ -51,7 +51,6 @@ import {
   SETTLED_SPAN,
   attachGestures,
   buildBasemap,
-  clampView,
   createFrameLoop,
   drawFrame,
   drawGlow,

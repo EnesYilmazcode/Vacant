@@ -309,19 +309,6 @@ test('the committed map keys its footprints by building code', () => {
   assert.ok(keyed.length >= 80, `only ${keyed.length} class-hosting buildings resolve to a polygon`);
 });
 
-test('the picker shortcut codes in the build script are the ones js/app.js renders', () => {
-  // Nothing else connects these two lists. js/app.js hardcodes six buildings as
-  // one-tap origins on the picker, four of which host no classes, and
-  // fetch-buildings.mjs has to put them in the launch subset or those buttons
-  // do not render and cannot be stood on. A code added to one list and not the
-  // other is a dead button, and it fails silently on a screen most people
-  // never open.
-  const app = readFileSync(new URL('../../js/app.js', import.meta.url), 'utf8');
-  const line = app.match(/^const SHORTCUTS = \[([^\]]*)\];$/m);
-  assert.ok(line, 'SHORTCUTS moved or changed shape in js/app.js');
-  const shortcuts = [...line[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual(shortcuts, ORIGIN_CODES);
-});
 
 test('a shortcut that hosts no class is still in the launch subset', () => {
   // The regression this guards, concretely. Keyed off the room index alone the

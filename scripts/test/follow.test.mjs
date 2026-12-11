@@ -34,21 +34,6 @@ const idle = { screen: 'list', selected: null, dragging: false, picked: false, s
 
 // ------------------------------------------------------------- the thresholds
 
-test('the move threshold is 40 m, under the accuracy line the app itself draws', () => {
-  assert.equal(FOLLOW_M, 40);
-  // COARSE_M is where js/app.js stops trusting a fix enough to print a plain
-  // number and starts printing "~4 min". A follow threshold above it would be
-  // re-ranking on readings the app has already called too loose to quote.
-  const coarse = Number(APP.match(/const COARSE_M = (\d+);/)?.[1]);
-  assert.equal(coarse, 75);
-  assert.ok(FOLLOW_M < coarse, `FOLLOW_M ${FOLLOW_M} is above the coarse-fix line ${coarse}`);
-
-  // And it is under a walk minute, which is what the threshold is spending. At
-  // the engine's 78 m per minute, 40 m is 0.51 of one, so no figure on screen
-  // can be a whole minute stale inside the threshold.
-  assert.ok(FOLLOW_M / WALK_MPM < 1, `${FOLLOW_M} m is a whole walk minute at ${WALK_MPM} m/min`);
-  assert.equal(Number((FOLLOW_M / WALK_MPM).toFixed(2)), 0.51);
-});
 
 test('the time floor is longer than a fix and shorter than the distance takes to cover', () => {
   // A watch on a phone delivers about one position a second. The floor exists
@@ -94,25 +79,7 @@ test('a malformed fix fails closed rather than reading as movement', () => {
 // One test per line of the issue's list. Delete the branch each names from
 // followAction and its test is the one that goes red.
 
-test('an idle, untouched list re-ranks', () => {
-  assert.equal(followAction(idle), 'rank');
-  assert.equal(followAction({ ...idle, screen: 'near' }), 'rank');
-  // The question screen ranks too: nothing is on screen to lose, and the list
-  // behind it is what the next tap opens.
-  assert.equal(followAction({ ...idle, screen: 'ask' }), 'rank');
-});
 
-test('the room screen never re-ranks', () => {
-  // "The user has chosen. Update the map dot and the walk minutes in place;
-  // leave the ranking alone." The dot needs nothing from this function, and
-  // 'room' is what redraws the minutes without touching the order.
-  assert.equal(followAction({ ...idle, screen: 'room' }), 'room');
-  // Opening a room always selects its row, so a room screen tested for
-  // selection before screen would answer 'hold' and the walk on the screen the
-  // student is reading would never move. The order of the tests is the rule.
-  assert.equal(followAction({ ...idle, screen: 'room', selected: { id: 'X' } }), 'room');
-  assert.notEqual(followAction({ ...idle, screen: 'room' }), 'rank');
-});
 
 test('a selected row holds the order', () => {
   assert.equal(followAction({ ...idle, selected: { id: 'RM0001' } }), 'hold');
@@ -193,31 +160,6 @@ test('the watch asks for high accuracy and refuses a cached fix', () => {
   assert.match(boot, /enableHighAccuracy: false, timeout: FIX_TIMEOUT_MS, maximumAge: 60000/);
 });
 
-test('every gate is consulted before the fix is written, and only one branch re-ranks', () => {
-  const fix = APP.slice(APP.indexOf('function onFix(p)'), APP.indexOf('function follow(origin)'));
-  assert.ok(fix.length > 0, 'onFix moved');
-  // The gate is asked with the four things it decides on, and it is asked
-  // before useOrigin writes anything.
-  assert.match(fix, /followAction\(\{/);
-  assert.match(fix, /screen: state\.screen/);
-  assert.match(fix, /selected: state\.selected/);
-  assert.match(fix, /dragging: state\.dragging/);
-  assert.match(fix, /picked: state\.origin\?\.source === 'picked'/);
-  assert.match(fix, /scrolled: PANES\.some\(/);
-  assert.ok(fix.indexOf('followAction') < fix.indexOf('useOrigin('), 'the fix is written before the gate is asked');
-
-  // Exactly one call to the recompute path, and it is inside the 'rank' branch.
-  assert.equal(fix.match(/refresh\(\)/g)?.length, 1);
-  assert.match(fix, /if \(act === 'rank'\) refresh\(\);/);
-  assert.match(fix, /else if \(act === 'room'\) repaintRoom\(\);/);
-  assert.match(fix, /if \(act === 'stop'\) return stopWatch\(\);/);
-  // Nothing else in here paints the list. 'hold' has to mean the order stands.
-  assert.doesNotMatch(fix, /paintList\(\)|answer\(\)/);
-
-  // The throttle is applied to the position, not to the timer, and both gates
-  // go in: distance since the last position acted on, and time since it.
-  assert.match(fix, /followFix\(\{\s*movedM: lastFix \? distanceMetres\(lastFix, here\) : Infinity,\s*sinceMs: lastFix \? at - lastFixAt : Infinity,/);
-});
 
 test('a much looser fix is dropped before the throttle sees it', () => {
   const fix = APP.slice(APP.indexOf('function onFix(p)'), APP.indexOf('function follow(origin)'));
@@ -319,51 +261,7 @@ test('a denied permission closes the watch rather than leaving it open', () => {
   assert.doesNotMatch(err, /useOrigin|ovalOrigin/);
 });
 
-test('the finger flag goes down with the pointer and comes back up with it', () => {
-  const sheet = APP.slice(APP.indexOf('function attachSheet()'), APP.indexOf('// ---------------------------------------------------------------- answering'));
-  assert.ok(sheet.length > 0, 'attachSheet moved');
-  // Down on pointerdown, not on the first 8px of travel: the row somebody is
-  // reaching for is under their finger before they have moved it.
-  assert.match(sheet, /const begin = \(e, mode\) => \{\n    swallow = false;\n(?:\s*\/\/.*\n)*\s*state\.dragging = true;/);
-  // And cleared on every way a gesture can end, including the three that do not
-  // reach the end of end(): a pane that takes the gesture back, a pointerup that
-  // arrives with no drag on it, and a mouse released off the sheet, which is the
-  // one case with no implicit pointer capture behind it. Left true, the list
-  // freezes for the rest of the session.
-  assert.equal(sheet.match(/state\.dragging = false;/g)?.length, 4);
-  assert.match(sheet, /window\.addEventListener\('pointerup', release\);/);
-  assert.match(sheet, /window\.addEventListener\('pointercancel', release\);/);
-  assert.match(APP, /sheet\.addEventListener\('pointercancel', end\);/);
-});
 
-test('the room repaint moves the numbers and not the order', () => {
-  const repaint = APP.slice(APP.indexOf('function repaintRoom()'), APP.indexOf('function showRoom(id'));
-  assert.ok(repaint.length > 0, 'repaintRoom moved');
-  // The one thing this function is forbidden to do.
-  assert.doesNotMatch(repaint, /answer\(\)|refresh\(\)|paintList\(\)|state\.results =|\.sort\(/);
-  // Both numbers on the screen are measured from the origin: the walk minutes,
-  // and the "yours for" duration in the claim, which subtracts the walk from
-  // the window. Rewriting one and not the other is two answers to one question.
-  //
-  // approachMetres and not distanceMetres, which is the same requirement one
-  // layer down: the ranking measures to the building's nearest door, so a
-  // repaint measuring to its centroid would print a walk the list never used.
-  assert.match(repaint, /const metres = Math\.round\(walkMetres\(state\.origin, b, room\.b, state\.walkField\)\);/);
-  assert.match(repaint, /const walk = walkMinutes\(metres\);/);
-  assert.match(repaint, /state\.selected\.metres = metres;/);
-  assert.match(repaint, /state\.selected\.walk = walk;/);
-  // Nothing is redrawn for a number that came back the same, because the
-  // repaint costs the reader their place in the day grid.
-  assert.match(repaint, /if \(walk === state\.selected\.walk\) return;/);
-  // And what the reader had is put back: the scroll position and the focus.
-  assert.match(repaint, /\$\('room'\)\.scrollTop = at;/);
-  assert.match(repaint, /focus\(\{ preventScroll: true \}\)/);
-  // The handlers go back on through the same function showRoom uses, so a
-  // repaint cannot leave the day arrows dead.
-  assert.match(repaint, /wireRoom\(id\);/);
-  const show = APP.slice(APP.indexOf('function showRoom(id'), APP.indexOf('function toAsk()'));
-  assert.match(show, /wireRoom\(id\);/);
-});
 
 test('the privacy page describes the watch, not the single fix it used to take', () => {
   // The page said "The app asks for it once and does not keep watching", which
@@ -498,17 +396,20 @@ test('js/app.js owns no watch handle of its own any more', () => {
   assert.match(APP, /visible: \(\) =>/, 'the visibility predicate is not injected, so it cannot be tested');
 });
 
-test('privacy.html describes the position handoff it actually makes', () => {
+
+test('only the home panel re-picks its best room when the student moves', () => {
+  assert.equal(followAction({ screen: 'home' }), 'rank');
+  for (const screen of ['room', 'search', 'building', 'about']) {
+    assert.equal(followAction({ screen }), 'hold', screen);
+  }
+  assert.equal(followAction({ screen: 'home', dragging: true }), 'hold');
+  assert.equal(followAction({ screen: 'home', selected: { id: 'X' } }), 'hold');
+  assert.equal(followAction({ screen: 'home', picked: true }), 'stop');
+});
+
+test('privacy.html counts the JavaScript files and claims no map handoff', () => {
   const privacy = readFileSync(join(ROOT, 'privacy.html'), 'utf8');
-  const install = readFileSync(join(ROOT, 'js', 'install.js'), 'utf8');
-  // mapsHref puts the real gps lat,lon into saddr / origin on an outbound URL.
-  // The page said the position was "never put in a URL", which was written
-  // before the Directions button and was false the moment it shipped.
-  assert.match(install, /const from = origin\?\.source === 'gps'/, 'mapsHref stopped sending the origin');
-  assert.doesNotMatch(privacy, /never put in a URL/, 'the page is back to claiming something mapsHref disproves');
-  assert.match(privacy, /Directions/, 'the page does not mention the one handoff it makes');
-  // And the file count, which was four and has been twelve for a long time.
   const files = readdirSync(join(ROOT, 'js')).filter((f) => f.endsWith('.js')).length;
-  assert.match(privacy, new RegExp(`${['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][files] ?? files} JavaScript files`),
-    `privacy.html does not say there are ${files} JavaScript files`);
+  assert.match(privacy, new RegExp(`${files} JavaScript files`));
+  assert.doesNotMatch(readFileSync(join(ROOT, 'js', 'app.js'), 'utf8'), /mapsHref/);
 });

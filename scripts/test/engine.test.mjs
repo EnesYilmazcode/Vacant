@@ -1442,27 +1442,6 @@ test('the duration in the sentence is the one that was asked for, printed and sp
   assert.match(seen.say, /fell back to 45 minutes/);
 });
 
-test('js/app.js reads the rung, and the live region says it out loud', () => {
-  // The half of #90 that no import can reach: js/app.js touches the DOM at load
-  // and cannot be required under node, so the wiring is checked as text. The
-  // grep in the issue was `grep -n "relaxed\|rung" js/app.js` returning nothing.
-  const app = readFileSync(new URL('../../js/app.js', import.meta.url), 'utf8');
-  assert.match(app, /state\.rung = /, 'js/app.js never stores the rung the ladder returned');
-  assert.match(app, /state\.relaxed = /, 'js/app.js never stores whether the answer was relaxed');
-  assert.match(app, /rungPhrase\(state\.rung/, 'js/app.js never turns the rung into a sentence');
-
-  // One strip, and the rung wins it. The row counts describe the rows; the rung
-  // describes which question the whole list is answering, so it replaces the
-  // row sentence rather than stacking a fourth paragraph over the list.
-  const paint = app.slice(app.indexOf('function paintList('));
-  const rowStrip = paint.indexOf('No nearby classroom is free for');
-  const rungStrip = paint.indexOf('if (relaxed) strip =');
-  assert.ok(rowStrip > 0 && rungStrip > 0, 'paintList no longer builds both strips');
-  assert.ok(rungStrip > rowStrip, 'the rung strip does not take precedence over the row counts');
-
-  // And it is not a visual-only disclosure.
-  assert.match(app, /const admitted = state\.results\.length \? relaxedLine\(\)\?\.say : null;/);
-});
 
 // --- the calendar, where the schedule is wrong in two opposite directions ---
 

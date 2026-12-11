@@ -124,7 +124,8 @@ test('no apple-touch-startup-image tags, and the reason is written down', () => 
 test('theme_color matches the page background the app actually paints', () => {
   // A manifest colour that disagrees with the meta tag shows up as a flash of
   // the wrong shade behind the standalone status bar on launch.
-  assert.equal(manifest.theme_color, '#0b0d10');
-  assert.equal(manifest.background_color, '#0b0d10');
-  assert.ok(html.includes('<meta name="theme-color" content="#0b0d10">'));
+  // The manifest takes the dark shade; the page sets one per colour scheme.
+  assert.equal(manifest.theme_color, '#07090c');
+  assert.equal(manifest.background_color, '#07090c');
+  assert.ok(html.includes('<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">'));
 });

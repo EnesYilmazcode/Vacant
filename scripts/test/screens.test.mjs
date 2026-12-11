@@ -278,7 +278,8 @@ test('a day whose sessions have all ended is not a scheduled day', () => {
   // to three, because the four odd windows belonged to rooms in buildings the
   // Registrar publishes no hours for, so a dark day is exactly 0.000000 and the
   // thinnest teaching day is 0.9549. The 0.5% line has nothing anywhere near
-  // it in either direction.
+  // it in either direction. data/course-overrides.json moving GENED 1201 into
+  // the first seven weeks took the thinnest day from 0.9549 to 0.9363.
   const share = (iso, h = 12) => scheduleShareOn({ now: at(iso, h), index: INDEX });
   for (const iso of ['2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-08-17']) {
     assert.ok(share(iso) <= 0.0012, `${iso} came out ${share(iso)}`);
@@ -294,7 +295,7 @@ test('a day whose sessions have all ended is not a scheduled day', () => {
   // teaching day, in the week between the two seven-week sessions.
   assert.equal(share('2026-08-24'), 0, `Aug 24 came out ${share('2026-08-24')}`);
   assert.equal(scheduleDarkOn({ now: at('2026-08-24'), index: INDEX }), true);
-  assert.ok(share('2026-10-14') > 0.95 && share('2026-10-14') < 0.96, `Oct 14 came out ${share('2026-10-14')}`);
+  assert.ok(share('2026-10-14') > 0.93 && share('2026-10-14') < 0.94, `Oct 14 came out ${share('2026-10-14')}`);
   assert.equal(scheduleDarkOn({ now: at('2026-10-14'), index: INDEX }), false);
 });
 

@@ -280,6 +280,23 @@ export function calendarFor(term, name, { ics, fiveYear, finals }) {
   };
 }
 
+// Move every meeting of an overridden course onto its corrected window.
+// Returns new records and how many meetings each override touched, so a stale
+// entry that matches nothing can be reported.
+export function applyCourseOverrides(records, overrides, term) {
+  const live = (overrides ?? []).filter((o) => o.term === term);
+  const byCourse = new Map(live.map((o) => [o.course, o]));
+  const hits = new Map(live.map((o) => [o.course, 0]));
+  const out = records.map((r) => {
+    const o = byCourse.get(`${r.subject} ${r.catalogNumber}`);
+    if (!o) return r;
+    hits.set(o.course, hits.get(o.course) + 1);
+    const window = { startDate: o.startDate, endDate: o.endDate };
+    return { ...r, ...window, m: { ...r.m, ...window } };
+  });
+  return { records: out, hits };
+}
+
 // Invert harvested meeting records into room -> when it is busy.
 //
 // Pure and exported so the whole inversion can be tested on hand-built records
@@ -718,7 +735,21 @@ async function main() {
     );
   }
 
-  const { rooms, sessions, courses, counter, stats, safety: safetyStats } = invert(harvest.meetings, {
+  const overridesPath = join(ROOT, 'data', 'course-overrides.json');
+  const overrideList = existsSync(overridesPath)
+    ? JSON.parse(readFileSync(overridesPath, 'utf8')).overrides
+    : [];
+  for (const o of overrideList) {
+    const ok = ['course', 'term', 'startDate', 'endDate', 'reason'].every((k) => typeof o[k] === 'string' && o[k]);
+    if (!ok || o.startDate > o.endDate) die(`bad entry in data/course-overrides.json: ${JSON.stringify(o)}`);
+  }
+  const overridden = applyCourseOverrides(harvest.meetings, overrideList, term);
+  for (const [course, n] of overridden.hits) {
+    if (n) console.log(`course override: ${n} ${course} meeting(s) moved per data/course-overrides.json`);
+    else console.warn(`  warn  course override for ${course} matched no meeting in term ${term}`);
+  }
+
+  const { rooms, sessions, courses, counter, stats, safety: safetyStats } = invert(overridden.records, {
     isKnownBuilding,
     safety,
   });

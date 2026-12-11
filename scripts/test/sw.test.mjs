@@ -247,12 +247,11 @@ test('dated event data and the term pointer are network first', () => {
   assert.match(swr, /announce\(request\.url\)/);
 });
 
-test('a changed file is only claimed when both sides carry the same header', () => {
-  const changed = sw.slice(sw.indexOf('function changed('), sw.indexOf('async function announce'));
-  assert.match(changed, /ETag/);
-  assert.match(changed, /Last-Modified/);
-  assert.match(changed, /if \(a && b\) return a !== b;/);
-  assert.match(changed, /return false;/);
+test('a changed file is claimed on its content, not on headers a deploy rewrites', () => {
+  const changed = sw.slice(sw.indexOf('async function changed('), sw.indexOf('async function announce'));
+  assert.match(changed, /before\.clone\(\)\.text\(\)/);
+  assert.match(changed, /return a !== b;/);
+  assert.doesNotMatch(changed, /ETag|Last-Modified/);
 });
 
 test('the page registers with the options that make an update land', () => {

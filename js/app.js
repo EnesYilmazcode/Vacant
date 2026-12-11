@@ -291,7 +291,6 @@ function scheduleFor(date, classesSuspended = false) {
 // The date whose schedule answers for this one: itself, or in finals week the
 // same weekday from the last week of classes.
 const schedDate = (d) => standInDate(d, state.classRooms, state.current);
-const finalsWeek = (d) => isoDate(schedDate(d)) !== isoDate(d);
 
 // A room row's day, drawn: classes as blocks, closed hours shaded.
 function stripHtml(room, at) {
@@ -412,9 +411,6 @@ function paintHome() {
   const line = (text, right = '', act = '') =>
     `<${act ? `button type="button" data-act="${act}"` : 'p'} class="line"><span class="n">${esc(text)}</span>${right ? `<span class="s">${esc(right)}</span>` : ''}</${act ? 'button' : 'p'}>`;
 
-  const origin = state.origin?.source === 'picked'
-    ? `From ${state.origin.label}`
-    : state.originIsGuess ? 'From the Oval' : '';
 
   let best = [];
   if (state.rankable) {
@@ -426,20 +422,16 @@ function paintHome() {
 
   const note = state.rankable ? panelNote(now) : '';
   if (note) rows.push(line(note));
-  if (state.rankable && finalsWeek(now)) rows.push(line("Finals week, using last week's classes"));
-  if (origin) rows.push(line(origin, 'Change', 'pick'));
 
   if (best.length) {
     const [top, ...alts] = best;
     rows.push(`<button type="button" class="row best ws" data-room="${esc(top.id)}">
       <span class="n rn">${roomNameHtml(top.id)}</span>
-      <span class="u">${timeOf(top.status.until)}</span>
-      <span class="w">${top.walk} min</span>${stripHtml(state.rooms.rooms[top.id], at)}</button>`);
+      <span class="u">${timeOf(top.status.until)}</span>${stripHtml(state.rooms.rooms[top.id], at)}</button>`);
     for (const r of alts) {
       rows.push(`<button type="button" class="row alt ws" data-room="${esc(r.id)}">
         <span class="n rn">${roomNameHtml(r.id)}</span>
-        <span class="u">${timeOf(r.status.until)}</span>
-        <span class="w">${r.walk} min</span>${stripHtml(state.rooms.rooms[r.id], at)}</button>`);
+        <span class="u">${timeOf(r.status.until)}</span>${stripHtml(state.rooms.rooms[r.id], at)}</button>`);
     }
     target({ id: top.id, building: top.building });
     say(`${roomName(top.id)}, free till ${timeOf(top.status.until)}, ${top.walk} minute walk.`);

@@ -99,7 +99,7 @@
 // placeholder is __BUILD_ID__, and a committed sw.js still carrying it means the
 // stamp did not run. scripts/test/sw.test.mjs fails on exactly that. Spelled out
 // rather than built from CACHE_PREFIX, because the stamper rewrites this line.
-const SHELL_CACHE = 'vacant-shell-05c8291';
+const SHELL_CACHE = 'vacant-shell-d4c4cd7';
 const DATA_CACHE = 'vacant-data-v1';
 
 // CacheStorage is per origin, not per path, and enesyilmazcode.github.io also
@@ -213,7 +213,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const shell = await caches.open(SHELL_CACHE);
-      await shell.addAll(SHELL_ASSETS);
+      // reload, or the HTTP cache (max-age 600 on Pages) can hand the new
+      // worker the old files and pin them under the new name.
+      await shell.addAll(SHELL_ASSETS.map((url) => new Request(url, { cache: 'reload' })));
       // Best effort. The page has already fetched all of this, so it is a
       // conditional hit, and a first visit that loses the network before the
       // second one still has an answer.

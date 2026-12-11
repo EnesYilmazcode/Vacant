@@ -18,7 +18,8 @@
 // blocks, nearly all of it js/map.js. The redesign of 2026-12-11 cut it by a
 // third: the duration buttons, directions and the old timeline went, Public Sans
 // replaced Geist.
-// Shell 142,825 bytes, data 123,972.
+// The finals stand-in and the inline day strips added 1,793 on 2026-12-11.
+// Shell 144,618 bytes, data 123,972.
 // Run it exactly as written, through the pipe. `gzip -9 -c <file>` with the
 // name as an argument stores each basename in the gzip FNAME header and reads
 // 176 bytes higher across these seventeen files, which is most of a percent of

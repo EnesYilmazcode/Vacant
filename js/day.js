@@ -159,11 +159,14 @@ export function freeStretches(blocks, hours, min = 30) {
   return out;
 }
 
-// A room's day at a glance: where its classes sit between 7 AM and 10 PM, or
-// the building's own hours when they are wider, as fractions of that span.
+// A room's day at a glance: where its classes sit between 7 AM and 10 PM, as
+// fractions of that span. The span is fixed so every row shares one axis and
+// a single now line can cross them all.
+export const STRIP_FROM = 7 * 60;
+export const STRIP_TO = 22 * 60;
 export function dayStrip(blocks, hours, nowMin) {
-  const from = Math.min(7 * 60, Array.isArray(hours) ? hours[0] : 7 * 60);
-  const to = Math.max(22 * 60, Array.isArray(hours) ? Math.min(hours[1], 24 * 60) : 22 * 60);
+  const from = STRIP_FROM;
+  const to = STRIP_TO;
   const span = to - from;
   const at = (m) => Math.min(1, Math.max(0, (m - from) / span));
   const busy = blocks.filter(([s, e]) => e > from && s < to).map(([s, e]) => [at(s), at(e)]);

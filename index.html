@@ -80,13 +80,24 @@
   .row .n, .hit .n, .line .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .u, .row .w, .hit .s, .line .s { white-space: nowrap; flex: none; }
   /* A room's day under its row: classes as blocks, shut hours shaded, a now line. */
-  .row:has(.strip), .hit:has(.strip) { flex-wrap: wrap; row-gap: 6px; align-content: center; }
-  .hit:has(.strip) { height: auto; padding-top: 10px; padding-bottom: 10px; }
-  .strip { position: relative; flex: 0 0 100%; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  /* Room rows carry their day inline: name, strip, facts, on one shared axis. */
+  .ws { display: grid; align-items: center; column-gap: 12px; }
+  .ws > .n { grid-column: 1; grid-row: 1; }
+  .ws > .strip { grid-column: 2; grid-row: 1; }
+  .ws > .u, .ws > .s { grid-column: 3; grid-row: 1; text-align: right; }
+  .ws > .w { grid-column: 4; grid-row: 1; }
+  #rows .ws { grid-template-columns: 140px minmax(0, 1fr) 66px 40px; column-gap: 10px; }
+  #rows .best.ws { font-size: 17px; letter-spacing: -.01em; }
+  #rows .best.ws .u, #rows .best.ws .w { font-size: 16px; }
+  #rows .ws .w { width: auto; }
+  #hits .ws { grid-template-columns: 150px minmax(0, 1fr) 128px; }
+  #b-rows .ws { grid-template-columns: 64px minmax(0, 1fr); }
+  .strip { position: relative; height: 16px; border-radius: 4px; background: var(--line); overflow: hidden; }
   .strip i { position: absolute; top: 0; bottom: 0; }
   .strip .x { background: var(--bg); opacity: .55; }
-  .strip .c { background: var(--muted); border-radius: 2px; }
-  .strip b { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--hot); }
+  .strip .c { background: var(--muted); border-radius: 3px; }
+  #rows, #hits, #b-rows { position: relative; }
+  .nowline { position: absolute; width: 2px; margin-left: -1px; background: var(--hot); border-radius: 1px; pointer-events: none; z-index: 1; }
   .rn { display: flex; gap: .28em; }
   .rn .nb { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .rn .nn { flex: none; }

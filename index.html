@@ -79,6 +79,14 @@
   }
   .row .n, .hit .n, .line .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .u, .row .w, .hit .s, .line .s { white-space: nowrap; flex: none; }
+  /* A room's day under its row: classes as blocks, shut hours shaded, a now line. */
+  .row:has(.strip), .hit:has(.strip) { flex-wrap: wrap; row-gap: 6px; align-content: center; }
+  .hit:has(.strip) { height: auto; padding-top: 10px; padding-bottom: 10px; }
+  .strip { position: relative; flex: 0 0 100%; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .strip i { position: absolute; top: 0; bottom: 0; }
+  .strip .x { background: var(--bg); opacity: .55; }
+  .strip .c { background: var(--muted); border-radius: 2px; }
+  .strip b { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--hot); }
   .rn { display: flex; gap: .28em; }
   .rn .nb { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .rn .nn { flex: none; }
@@ -113,7 +121,7 @@
   #rows .best .w { width: 44px; text-align: right; font-size: 17px; font-weight: 700; letter-spacing: 0; }
   #rows .best.none { font-size: 19px; font-weight: 700; }
   #rows .best .u.quiet { color: var(--muted); font-size: 15px; font-weight: 500; }
-  #rows .alt { height: 44px; font-size: 16px; font-weight: 500; }
+  #rows .alt { min-height: 44px; font-size: 16px; font-weight: 500; }
   #rows .alt .u, #rows .alt .w { color: var(--muted); font-size: 15px; }
   #rows .alt .w { width: 44px; text-align: right; }
   #rows .line { height: 30px; color: var(--muted); font-size: 14px; }

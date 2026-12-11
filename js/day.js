@@ -158,3 +158,21 @@ export function freeStretches(blocks, hours, min = 30) {
   if (close - at >= min) out.push([at, close]);
   return out;
 }
+
+// A room's day at a glance: where its classes sit between 7 AM and 10 PM, or
+// the building's own hours when they are wider, as fractions of that span.
+export function dayStrip(blocks, hours, nowMin) {
+  const from = Math.min(7 * 60, Array.isArray(hours) ? hours[0] : 7 * 60);
+  const to = Math.max(22 * 60, Array.isArray(hours) ? Math.min(hours[1], 24 * 60) : 22 * 60);
+  const span = to - from;
+  const at = (m) => Math.min(1, Math.max(0, (m - from) / span));
+  const busy = blocks.filter(([s, e]) => e > from && s < to).map(([s, e]) => [at(s), at(e)]);
+  const shut = [];
+  if (hours === null) shut.push([0, 1]);
+  else if (Array.isArray(hours)) {
+    if (hours[0] > from) shut.push([0, at(hours[0])]);
+    if (hours[1] < to) shut.push([at(hours[1]), 1]);
+  }
+  const now = nowMin >= from && nowMin <= to ? at(nowMin) : null;
+  return { busy, shut, now };
+}

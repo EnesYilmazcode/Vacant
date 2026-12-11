@@ -1227,3 +1227,25 @@ export function createWatch({ geolocation, visible, onFix, onError, options = {}
     },
   };
 }
+
+// Finals week has no published room schedule, so it borrows the last week of
+// classes: the same weekday and clock, stepped back a week at a time until it
+// lands on a teaching day. Any other date comes back unchanged.
+export function standInDate(date, index, current) {
+  const iso = isoDate(date);
+  const raw = index?.exams;
+  const exams = Array.isArray(raw) ? { start: raw[0], end: raw[1] } : raw;
+  if (!exams?.start || !exams?.end || iso > exams.end) return date;
+  const last = current?.instruction?.[1] ?? null;
+  if (iso < exams.start && !(last && iso > last)) return date;
+  const limit = last && last < exams.start ? last : null;
+  const closed = index?.closed ?? {};
+  const shut = (d) => (Array.isArray(closed) ? closed.some((c) => (c?.date ?? c) === d) : closed[d] != null);
+  const out = new Date(date);
+  for (let i = 0; i < 6; i++) {
+    out.setDate(out.getDate() - 7);
+    const d = isoDate(out);
+    if (d < exams.start && (!limit || d <= limit) && !shut(d)) return out;
+  }
+  return date;
+}

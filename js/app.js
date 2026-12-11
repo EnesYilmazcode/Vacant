@@ -14,7 +14,7 @@
 
 import { toGrid, toLonLat } from './campus.js';
 import { overlayForDate } from '../scripts/lib/club-occupancy.mjs';
-import { blocksOn, dayClaim, pickBest, roomNow } from './day.js';
+import { blocksOn, dayClaim, dayStrip, pickBest, roomNow } from './day.js';
 import { activeSessions, calendarOn, distanceMetres, walkMetres, walkMinutes } from './engine.js';
 import { createRouter, decodeWalkGraph } from './route.js';
 // The deadline every request on the path to a first answer shares.
@@ -35,6 +35,7 @@ import {
   followAction,
   followFix,
   looseFix,
+  standInDate,
   inTermOn,
   isoDate,
   nextOpening,
@@ -287,6 +288,19 @@ function scheduleFor(date, classesSuspended = false) {
   });
 }
 
+// The date whose schedule answers for this one: itself, or in finals week the
+// same weekday from the last week of classes.
+const schedDate = (d) => standInDate(d, state.classRooms, state.current);
+const finalsWeek = (d) => isoDate(schedDate(d)) !== isoDate(d);
+
+// A room row's day, drawn: classes as blocks, closed hours shaded, a now line.
+function stripHtml(room, at) {
+  const { busy, shut, now } = dayStrip(blocksOn(room, at, state.rooms.sessions), hoursFor(room.b, at.getDay()), nowMinutes(at));
+  const seg = (cls, [a, z]) => `<i class="${cls}" style="left:${(a * 100).toFixed(2)}%;width:${((z - a) * 100).toFixed(2)}%"></i>`;
+  return `<span class="strip" aria-hidden="true">${shut.map((x) => seg('x', x)).join('')}${busy.map((x) => seg('c', x)).join('')}${
+    now == null ? '' : `<b style="left:${(now * 100).toFixed(2)}%"></b>`}</span>`;
+}
+
 // The walk to a building from wherever the origin is, in minutes.
 const walkCache = new Map();
 function walkTo(code) {
@@ -300,7 +314,8 @@ function walkTo(code) {
 }
 
 // Every room's state at this minute, from today's overlaid schedule.
-function statuses(now = clockNow()) {
+function statuses(real = clockNow()) {
+  const now = schedDate(real);
   const nowMin = nowMinutes(now);
   const day = now.getDay();
   const out = [];
@@ -387,9 +402,11 @@ function paintHome() {
     best = pickBest(all.filter((r) => Number.isFinite(r.walk)));
   }
   state.best = best;
+  const at = schedDate(now);
 
   const note = state.rankable ? panelNote(now) : '';
   if (note) rows.push(line(note));
+  if (state.rankable && finalsWeek(now)) rows.push(line("Finals week, using last week's classes"));
   if (origin) rows.push(line(origin, 'Change', 'pick'));
 
   if (best.length) {
@@ -397,12 +414,12 @@ function paintHome() {
     rows.push(`<button type="button" class="row best" data-room="${esc(top.id)}">
       <span class="n rn">${roomNameHtml(top.id)}</span>
       <span class="u">till ${timeOf(top.status.until)}</span>
-      <span class="w">${top.walk} min</span></button>`);
+      <span class="w">${top.walk} min</span>${stripHtml(state.rooms.rooms[top.id], at)}</button>`);
     for (const r of alts) {
       rows.push(`<button type="button" class="row alt" data-room="${esc(r.id)}">
         <span class="n rn">${roomNameHtml(r.id)}</span>
         <span class="u">till ${timeOf(r.status.until)}</span>
-        <span class="w">${r.walk} min</span></button>`);
+        <span class="w">${r.walk} min</span>${stripHtml(state.rooms.rooms[r.id], at)}</button>`);
     }
     target({ id: top.id, building: top.building });
     say(`${roomName(top.id)}, free till ${timeOf(top.status.until)}, ${top.walk} minute walk.`);
@@ -523,7 +540,7 @@ function paintSearch() {
     const free = state.rankable && r.status.kind === 'free';
     html.push(`<button type="button" class="hit room" data-room="${esc(r.id)}">
       <span class="n rn">${roomNameHtml(r.id)}</span>
-      <span class="s${free ? ' hot' : ''}">${state.rankable ? esc(roomPhrase(r.status)) : ''}</span></button>`);
+      <span class="s${free ? ' hot' : ''}">${state.rankable ? esc(roomPhrase(r.status)) : ''}</span>${stripHtml(state.rooms.rooms[r.id], schedDate(now))}</button>`);
   }
   if (showBuildings) {
     for (const p of ranked) {
@@ -589,7 +606,7 @@ function paintBuilding() {
   const html = rooms.map((r) => {
     const free = state.rankable && r.status.kind === 'free';
     return `<button type="button" class="hit num${free ? '' : ' dim'}" data-room="${esc(r.id)}">
-      <span class="n">${esc(r.n)}</span><span class="s${free ? ' hot' : ''}">${state.rankable ? esc(roomPhrase(r.status)) : ''}</span></button>`;
+      <span class="n">${esc(r.n)}</span><span class="s${free ? ' hot' : ''}">${state.rankable ? esc(roomPhrase(r.status)) : ''}</span>${stripHtml(state.rooms.rooms[r.id], schedDate(now))}</button>`;
   });
   const study = state.study.find((s) => s.b === code && !state.counts?.[code]);
   if (study) {
@@ -615,8 +632,9 @@ const dayShown = () => {
 
 function paintRoom() {
   const id = state.roomId;
-  const now = clockNow();
-  const date = dayShown();
+  const now = schedDate(clockNow());
+  const shown = dayShown();
+  const date = schedDate(shown);
   const iso = isoDate(date);
   const today = state.dayOffset === 0;
   const calendar = calendarOn(iso, state.classRooms, state.current);
@@ -635,7 +653,7 @@ function paintRoom() {
   }
   $('room-s').textContent = head;
   $('room-s').classList.toggle('hot', hot);
-  $('day-l').textContent = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  $('day-l').textContent = shown.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   // A whole day the schedule cannot speak for is drawn shut.
   const claim = dayClaim({
@@ -658,7 +676,7 @@ function paintRoom() {
 function rememberPick(id) {
   const room = state.rooms?.rooms?.[id];
   if (!room) return;
-  const now = clockNow();
+  const now = schedDate(clockNow());
   const nowMin = nowMinutes(now);
   const busy = blocksOn(room, now, state.rooms.sessions);
   const s = roomNow(busy, hoursFor(room.b, now.getDay()), nowMin);
@@ -945,7 +963,7 @@ function openWantedRoom() {
 // moved fix while home is idle, and when asked.
 function refresh() {
   if (!state.classRooms || !state.roomEvents) return;
-  const now = clockNow();
+  const now = schedDate(clockNow());
   state.situation = resolveState({ now, current: state.current, index: state.classRooms });
   const overlaid = scheduleFor(now, !!state.situation?.classesSuspended);
   state.rooms = overlaid.index;

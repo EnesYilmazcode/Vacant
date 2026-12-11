@@ -57,6 +57,24 @@ export const clock = (m) => {
   return `${h}:${mm}${h24 < 12 ? 'am' : 'pm'}`;
 };
 
+// "8:30", "7": the clock with no half of the day, for the room calendar.
+export const timeBare = (m) => {
+  const h24 = Math.floor(m / 60) % 24;
+  const mm = Math.floor(m) % 60;
+  return `${h24 % 12 || 12}${mm ? `:${String(mm).padStart(2, '0')}` : ''}`;
+};
+
+// "8:30 PM", "7 PM".
+export const timeOf = (m) => `${timeBare(m)} ${Math.floor(m / 60) % 24 < 12 ? 'AM' : 'PM'}`;
+
+// One phrase for a room's state now, from js/day.js roomNow().
+export function roomPhrase(s) {
+  if (s.kind === 'free') return `Free till ${timeOf(s.until)}`;
+  if (s.kind === 'busy') return `Free at ${timeOf(s.at)}`;
+  if (s.kind === 'closed') return s.opens != null ? `Opens ${timeOf(s.opens)}` : s.today ? 'Closed today' : 'Closed';
+  return 'No hours';
+}
+
 export const dur = (m) => (m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m} min`);
 
 // Spoken forms. A screen reader gets words where the screen gets glyphs, so
@@ -1027,37 +1045,28 @@ export function followFix({ movedM, sinceMs, minM = FOLLOW_M, minMs = FOLLOW_MS 
   return movedM >= minM;
 }
 
-// What a fix that cleared those gates is allowed to do to the screen. Four
-// answers, and three of them are refusals:
+// What a fix that cleared those gates is allowed to do to the screen. Three
+// answers, and two of them are refusals:
 //
 //   stop   a building was picked by hand. A deliberate choice is not a sensor
 //          reading and does not expire, so there is nothing left to follow
-//   room   a room is open. The reader has already chosen; the walk minutes on
-//          that screen are redrawn where they stand and the ranking behind it
-//          is not touched
 //   hold   the dot and the line move with the new origin on the next frame and
 //          the order stands. This is the thumb rule
-//   rank   the list is idle and untouched, so it may be re-ordered
-//
-// The order of the tests is the whole function. `screen === 'room'` has to come
-// before `selected`, because opening a room always selects its row, and a room
-// screen tested for selection first would only ever hold.
+//   rank   the home panel is idle and untouched, so it may pick again
 export function followAction({ screen, selected, dragging, picked, scrolled } = {}) {
   if (picked) return 'stop';
   // A finger is down on the sheet. Not merely dragging it: a tap that has not
   // been let go of yet is a finger on a row, which is the case the rule is
   // about.
   if (dragging) return 'hold';
-  if (screen === 'room') return 'room';
   if (selected != null) return 'hold';
   // Scrolled down the list is read as touched. The rows under the fold are the
   // ones somebody scrolled to see, and answer() paints from the top, so a
   // re-rank here throws away both the order and their place in it.
   if (scrolled) return 'hold';
-  // Everywhere else is a control surface the ranking is not on screen behind:
-  // the building picker, the about pane. Re-ranking under those repaints a list
-  // nobody is looking at and reframes the map while they read.
-  return screen === 'list' || screen === 'near' || screen === 'ask' ? 'rank' : 'hold';
+  // Only the home panel re-picks its best room. Search, a building and the
+  // about page are lists somebody is reading, and they hold.
+  return screen === 'home' ? 'rank' : 'hold';
 }
 
 // ---------------------------------------------------------------- diagnostics

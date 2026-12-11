@@ -234,7 +234,7 @@ async function prefetchTerm() {
 // Watching the DOM for the first row keeps that gate here instead of reaching
 // into another module's boot.
 function onFirstRow(doc, run) {
-  const list = doc.getElementById('list');
+  const list = doc.getElementById('rows');
   if (!list) return;
   if (list.querySelector('.row')) {
     run();

@@ -1,5 +1,4 @@
-// Pure adapters for the Registrar's building tables and for room results grouped
-// by building. Rendering and navigation stay in the application controller.
+// Pure adapters for the Registrar's building tables and for building names.
 
 export function pickHoursTerm(hours, current, warn = console.warn) {
   const want = (current?.termName ?? '').toLowerCase().replace(/\s+/g, '-');
@@ -21,22 +20,18 @@ export function hoursFor(hoursTerm, code, day) {
 export function shortName(name) {
   const value = String(name ?? '');
   const cut = value.indexOf(' - ');
-  return value.length > 24 && cut > 0 ? value.slice(cut + 3) : value;
+  if (!(value.length > 24 && cut > 0)) return value;
+  const tail = value.slice(cut + 3);
+  // "Physical Activity and Education Services - PAES": the tail is initials.
+  return /^[A-Z0-9]+$/.test(tail) ? value.slice(0, cut) : tail;
 }
 
-export function availableBuildings(results, buildings) {
-  const grouped = new Map();
-  for (const room of results ?? []) {
-    if (!room.hoursKnown || room.wait !== 0) continue;
-    const rooms = grouped.get(room.building) ?? [];
-    rooms.push(room);
-    grouped.set(room.building, rooms);
-  }
-  return [...grouped.entries()]
-    .map(([code, rooms]) => ({
-      code,
-      name: shortName(buildings?.[code]?.name ?? rooms[0]?.name ?? code),
-      rooms,
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+// What people call the building: "Enarson", "Smith Lab", "Hagerty Hall".
+export function spoken(name) {
+  return shortName(name)
+    .replace(/ Classroom Building$/, '')
+    .replace(/ Building$/, '')
+    .replace(/ Laborator(y|ies)$/, ' Lab')
+    .replace(/ Systems Engineering$/, ' Systems')
+    .replace(/^Eighteenth Ave, 209 W$/, '18th Ave');
 }

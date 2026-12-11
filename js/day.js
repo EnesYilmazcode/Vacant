@@ -91,3 +91,70 @@ export function dayClaim({ closed, blocks = [], calendar, inTerm, term }) {
   const first = blocks[0];
   return first ? { head: `First class ${clock(first[0])}`, sub: '' } : { head: 'No class', sub: '' };
 }
+
+// Where a room stands at one minute, read off the merged blocks and the door.
+// `usable` is the time it is really yours: until the next class less 15
+// minutes for the people who arrive early, or until the building locks.
+export const EARLY = 15;
+
+export function roomNow(blocks, hours, nowMin) {
+  if (hours === null) return { kind: 'closed', today: true, free: 0 };
+  if (!Array.isArray(hours)) return { kind: 'unknown', free: 0 };
+  const [open, close] = hours;
+  if (nowMin < open) return { kind: 'closed', opens: open, free: 0 };
+  if (nowMin >= close) return { kind: 'closed', free: 0 };
+  let at = nowMin;
+  let moved = true;
+  while (moved) {
+    moved = false;
+    for (const [s, e] of blocks) {
+      if (s <= at && e > at) {
+        at = e;
+        moved = true;
+      }
+    }
+  }
+  if (at > nowMin) return at >= close ? { kind: 'closed', free: 0 } : { kind: 'busy', at, free: 0 };
+  let next = close;
+  for (const [s] of blocks) if (s > nowMin && s < next) next = s;
+  const byClass = next < close;
+  return { kind: 'free', until: next, byClass, free: next - nowMin, usable: next - (byClass ? EARLY : 0) - nowMin };
+}
+
+// The best room and its backups. A room needs an hour it can really use;
+// the score is that time, counted up to three hours, less four minutes for
+// every minute of walking. One room per building, so the choices differ.
+// With nothing that long, the longest free rooms stand in.
+export function pickBest(rows, { min = 60, cap = 180, perWalk = 4, limit = 4 } = {}) {
+  const free = rows.filter((r) => r.status.kind === 'free' && r.status.usable > 0);
+  const long = free
+    .filter((r) => r.status.usable >= min)
+    .map((r) => ({ ...r, score: Math.min(r.status.usable, cap) - perWalk * r.walk }))
+    .sort((a, b) => b.score - a.score || b.status.usable - a.status.usable || a.walk - b.walk);
+  const pool = long.length
+    ? long
+    : [...free].sort((a, b) => b.status.usable - a.status.usable || a.walk - b.walk);
+  const seen = new Set();
+  const out = [];
+  for (const r of pool) {
+    if (seen.has(r.building)) continue;
+    seen.add(r.building);
+    out.push(r);
+    if (out.length === limit) break;
+  }
+  return out;
+}
+
+// The stretches inside the door's hours with no class, at least `min` long.
+export function freeStretches(blocks, hours, min = 30) {
+  if (!Array.isArray(hours)) return [];
+  const [open, close] = hours;
+  const out = [];
+  let at = open;
+  for (const [s, e] of blocks) {
+    if (Math.min(s, close) - at >= min) out.push([at, Math.min(s, close)]);
+    at = Math.max(at, e);
+  }
+  if (close - at >= min) out.push([at, close]);
+  return out;
+}

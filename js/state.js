@@ -1045,6 +1045,26 @@ export function followFix({ movedM, sinceMs, minM = FOLLOW_M, minMs = FOLLOW_MS 
   return movedM >= minM;
 }
 
+// A reading this much looser than the one on screen is a wifi or cell guess
+// that would drag the origin across campus, not a move. Both must hold: twice
+// as loose, and past 50 m, so ordinary jitter between GPS readings still passes.
+export const LOOSE_RATIO = 2;
+export const LOOSE_M = 50;
+
+// How long a tight reading outranks a loose one. A minute of walking is 78 m at
+// WALK_MPM, so past this the old reading is no better than the new guess. It
+// has to be longer than FOLLOW_MS, or followFix would never let a fix reach it.
+export const LOOSE_HOLD_MS = 60000;
+
+// Whether a position off the watch should be thrown away for being much less
+// accurate than the origin it would replace. Fails open: with no current
+// accuracy to compare against, every reading is better than nothing.
+export function looseFix({ accuracy, current, ageMs, holdMs = LOOSE_HOLD_MS } = {}) {
+  if (!Number.isFinite(current)) return false;
+  if (!(ageMs < holdMs)) return false;
+  return !(accuracy <= Math.max(current * LOOSE_RATIO, LOOSE_M));
+}
+
 // What a fix that cleared those gates is allowed to do to the screen. Three
 // answers, and two of them are refusals:
 //

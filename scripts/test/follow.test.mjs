@@ -17,7 +17,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { WALK_MPM } from '../../js/engine.js';
-import { FOLLOW_M, FOLLOW_MS, createWatch, followAction, followFix } from '../../js/state.js';
+import {
+  FOLLOW_M, FOLLOW_MS, LOOSE_HOLD_MS, LOOSE_M, createWatch, followAction, followFix, looseFix,
+} from '../../js/state.js';
 import { OVAL, offCampus } from '../../js/location.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -171,23 +173,23 @@ test('the watch exists at all', () => {
   assert.match(STATE, /clearWatch\(id\)/, 'clearWatch is not being handed the handle it opened');
 });
 
-test('the watch stays coarse and refuses a cached fix', () => {
+test('the watch asks for high accuracy and refuses a cached fix', () => {
   // The options are the config createWatch is built with now, not a literal
   // inside startWatch. Read them there; the behavioural test further down
   // proves they reach watchPosition.
   const start = APP.slice(APP.indexOf('const watch = createWatch({'), APP.indexOf('function startWatch()'));
   assert.ok(start.length > 0, 'the watch config moved');
-  // High accuracy is what holds the GPS chip awake. Campus-scale ranking has
-  // never needed 5 m, and this flag is the one that would show up on a battery
-  // screen. It was false before the watch and it stays false.
-  assert.match(start, /enableHighAccuracy: false/);
-  assert.doesNotMatch(start, /enableHighAccuracy: true/);
+  // Without high accuracy phones answer from wifi and cell towers, often
+  // hundreds of metres off indoors, and every walk minute moves with them.
+  assert.match(start, /enableHighAccuracy: true/);
+  assert.doesNotMatch(start, /enableHighAccuracy: false/);
   // maximumAge 0 on the watch, because a minute-old position is precisely the
   // staleness being removed: 78 m of walking at WALK_MPM, nearly two FOLLOW_M.
   assert.match(start, /maximumAge: 0/);
-  // And 60 s kept on the boot fix, where a cached position buys a first answer
-  // sooner and the student has not walked anywhere yet.
+  // The boot fix samples a high accuracy watch with no cache, and keeps a
+  // coarse one-shot that may use a 60 s cached position as its fallback.
   const boot = LOCATION.slice(LOCATION.indexOf('export function locate('));
+  assert.match(boot, /enableHighAccuracy: true, timeout: FIX_TIMEOUT_MS, maximumAge: 0/);
   assert.match(boot, /enableHighAccuracy: false, timeout: FIX_TIMEOUT_MS, maximumAge: 60000/);
 });
 
@@ -215,6 +217,41 @@ test('every gate is consulted before the fix is written, and only one branch re-
   // The throttle is applied to the position, not to the timer, and both gates
   // go in: distance since the last position acted on, and time since it.
   assert.match(fix, /followFix\(\{\s*movedM: lastFix \? distanceMetres\(lastFix, here\) : Infinity,\s*sinceMs: lastFix \? at - lastFixAt : Infinity,/);
+});
+
+test('a much looser fix is dropped before the throttle sees it', () => {
+  const fix = APP.slice(APP.indexOf('function onFix(p)'), APP.indexOf('function follow(origin)'));
+  // Dropped before it can move the origin or reset the throttle, so it is asked
+  // before followFix and before lastFix is written.
+  assert.match(fix, /if \(looseFix\(\{\s*accuracy: p\.coords\.accuracy,\s*current: lastFix \? lastFixAccuracy : null,\s*ageMs: at - lastFixAt,\s*\}\)\) return;/);
+  assert.ok(fix.indexOf('looseFix(') < fix.indexOf('followFix('), 'the accuracy gate runs after the throttle');
+  assert.match(fix, /lastFixAccuracy = p\.coords\.accuracy;/);
+  assert.match(APP, /lastFixAccuracy = origin\.accuracy;/, 'the boot fix accuracy is not what the first watch fix is judged against');
+});
+
+test('a much looser reading cannot replace a tight one while it is fresh', () => {
+  // A 20 m GPS origin, then a 300 m wifi guess five seconds later.
+  assert.equal(looseFix({ accuracy: 300, current: 20, ageMs: 5000 }), true);
+  // Twice as loose but inside 50 m is ordinary GPS jitter and passes.
+  assert.equal(looseFix({ accuracy: 45, current: 10, ageMs: 5000 }), false);
+  assert.equal(looseFix({ accuracy: LOOSE_M, current: 10, ageMs: 5000 }), false);
+  assert.equal(looseFix({ accuracy: LOOSE_M + 1, current: 10, ageMs: 5000 }), true);
+  // Past 50 m but no more than twice the current one passes too.
+  assert.equal(looseFix({ accuracy: 160, current: 80, ageMs: 5000 }), false);
+  assert.equal(looseFix({ accuracy: 161, current: 80, ageMs: 5000 }), true);
+});
+
+test('a loose reading wins once the tight one is old, and with nothing to compare', () => {
+  assert.equal(looseFix({ accuracy: 300, current: 20, ageMs: LOOSE_HOLD_MS - 1 }), true);
+  assert.equal(looseFix({ accuracy: 300, current: 20, ageMs: LOOSE_HOLD_MS }), false);
+  // The Oval or a first fix has no accuracy to hold the line with.
+  assert.equal(looseFix({ accuracy: 300, current: null, ageMs: 0 }), false);
+  assert.equal(looseFix({ accuracy: 300, current: undefined, ageMs: 0 }), false);
+  // A reading with no accuracy at all is not trusted over a known tight one.
+  assert.equal(looseFix({ accuracy: undefined, current: 20, ageMs: 0 }), true);
+  assert.equal(looseFix({ accuracy: NaN, current: 20, ageMs: 0 }), true);
+  // The hold has to outlast the throttle, or followFix would make it dead code.
+  assert.ok(LOOSE_HOLD_MS > FOLLOW_MS);
 });
 
 test('the off-campus circle runs on every accepted position, not only the first', () => {
@@ -433,12 +470,12 @@ test('a picked origin is refused, and no origin at all is refused', () => {
   assert.equal(geo.calls.watch.length, 0);
 });
 
-test('the watch stays coarse and refuses a cached fix, read off the options it is given', () => {
+test('the watch passes the options it is given straight to watchPosition', () => {
   const geo = fakeGeo();
   const w = createWatch({ geolocation: () => geo, visible: shown, onFix() {}, onError() {},
-    options: { enableHighAccuracy: false, maximumAge: 0 } });
+    options: { enableHighAccuracy: true, maximumAge: 0 } });
   w.start(gps);
-  assert.equal(geo.calls.watch[0].opts.enableHighAccuracy, false, 'high accuracy is what drains the phone');
+  assert.equal(geo.calls.watch[0].opts.enableHighAccuracy, true);
   assert.equal(geo.calls.watch[0].opts.maximumAge, 0);
 });
 

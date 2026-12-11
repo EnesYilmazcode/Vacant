@@ -86,16 +86,16 @@
   .ws > .strip { grid-column: 2; grid-row: 1; }
   .ws > .u, .ws > .s { grid-column: 3; grid-row: 1; text-align: right; }
   .ws > .w { grid-column: 4; grid-row: 1; }
-  #rows .ws { grid-template-columns: 140px minmax(0, 1fr) 66px 40px; column-gap: 10px; }
+  #rows .ws { grid-template-columns: 150px minmax(0, 1fr) 70px; column-gap: 12px; }
   #rows .best.ws { font-size: 17px; letter-spacing: -.01em; }
-  #rows .best.ws .u, #rows .best.ws .w { font-size: 16px; }
-  #rows .ws .w { width: auto; }
+  #rows .best.ws .u { font-size: 16px; }
   #hits .ws { grid-template-columns: 150px minmax(0, 1fr) 128px; }
-  #b-rows .ws { grid-template-columns: 64px minmax(0, 1fr); }
-  .strip { position: relative; height: 16px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  #b-rows .ws { grid-template-columns: 52px minmax(0, 1fr); column-gap: 10px; }
+  #b-rows .hit.ws { padding: 0 16px; }
+  .strip { position: relative; height: 26px; border-radius: 5px; background: var(--line); overflow: hidden; }
   .strip i { position: absolute; top: 0; bottom: 0; }
   .strip .x { background: var(--bg); opacity: .55; }
-  .strip .c { background: var(--muted); border-radius: 3px; }
+  .strip .c { background: var(--muted); border-radius: 4px; box-shadow: 0 0 0 1px var(--bg); }
   #rows, #hits, #b-rows { position: relative; }
   .nowline { position: absolute; width: 2px; margin-left: -1px; background: var(--hot); border-radius: 1px; pointer-events: none; z-index: 1; }
   .rn { display: flex; gap: .28em; }
@@ -180,9 +180,9 @@
     text-decoration-thickness: 2px; text-underline-offset: 3px;
   }
 
-  #building .bar-top { flex-direction: column; align-items: flex-start; gap: 18px; padding-bottom: 0; }
+  #building .bar-top { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; }
   #building h1 {
-    max-width: 100%; padding: 0 4px; font-size: 30px; letter-spacing: -.03em; line-height: 1.1;
+    grid-column: 2; text-align: center; padding: 0 4px; font-size: 24px; letter-spacing: -.03em; line-height: 1.1;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   #b-rows { padding: 12px 0 24px; }

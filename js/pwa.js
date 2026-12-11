@@ -4,7 +4,7 @@
 // Loaded before app.js so the offline card can be up before boot's first fetch
 // has had time to fail.
 
-import { initInstallHint, mountBar, unmountBar } from './install.js';
+import { initInstallHint } from './install.js';
 import { initFirstRun } from './firstrun.js';
 
 const SCOPE = '/Vacant/';
@@ -84,10 +84,9 @@ async function register() {
   navigator.serviceWorker.addEventListener('message', (event) => {
     if (event.data?.type !== 'vacant:data-updated') return;
     // Nobody has touched anything, so nothing is lost by just taking the new
-    // schedule. If this session already spent its one reload, say it out loud
-    // rather than swallowing the news.
-    if (!touched && reloadOnce()) return;
-    showRefresh();
+    // schedule. Otherwise it is already cached and the next open reads it;
+    // asking mid-use was the most complained-about thing in the app.
+    if (!touched) reloadOnce();
   });
 
   // Delivery to navigator.serviceWorker is suspended until the page either sets
@@ -101,32 +100,4 @@ async function register() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') reg.update().catch(() => {});
   });
-}
-
-// The one case where the app knows something the user does not: the schedule on
-// screen is no longer the schedule on the server. Swapping it under a rendered
-// list would change an answer they are already walking towards, so it asks.
-function showRefresh() {
-  if (document.getElementById('refresh')) return;
-  const el = document.createElement('aside');
-  el.className = 'bar';
-  el.id = 'refresh';
-  el.setAttribute('role', 'status');
-  el.innerHTML = '<p>Ohio State published a newer schedule.</p>';
-
-  const go = document.createElement('button');
-  go.type = 'button';
-  go.className = 'bar-go';
-  go.textContent = 'Refresh';
-  go.onclick = () => location.reload();
-
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'bar-x';
-  close.setAttribute('aria-label', 'Keep reading the schedule I have');
-  close.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-  close.onclick = () => unmountBar(document, el);
-
-  el.append(go, close);
-  mountBar(document, el);
 }

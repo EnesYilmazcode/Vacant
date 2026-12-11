@@ -364,7 +364,7 @@ async function staleWhileRevalidate(event, request) {
   const update = fetch(request)
     .then(async (response) => {
       if (!response || !response.ok) return null;
-      const moved = cached ? changed(cached, response) : false;
+      const moved = cached ? await changed(cached, response) : false;
       await data.put(request, response.clone());
       if (moved) await announce(request.url);
       return response;
@@ -377,19 +377,16 @@ async function staleWhileRevalidate(event, request) {
   return (await update) || Response.error();
 }
 
-// Only ever used to claim the file MOVED. A false alarm shows the user a refresh
-// bar for nothing, so a header missing on either side means "say nothing" rather
-// than "assume it changed", and a same-length rewrite is a miss rather than a
-// lie. Pages sends ETag and Last-Modified. The local dev server answers chunked
-// with none of the three, measured, so against it this correctly stays quiet and
-// the refresh bar had to be verified against a server that sends them.
-function changed(before, after) {
-  for (const header of ['ETag', 'Last-Modified', 'Content-Length']) {
-    const a = before.headers.get(header);
-    const b = after.headers.get(header);
-    if (a && b) return a !== b;
+// Whether the file's CONTENT moved. Headers lied: Pages rebuilds the whole site
+// on every deploy, so each code push gave every data file a new ETag and
+// Last-Modified and the app claimed a new schedule that was byte-identical.
+async function changed(before, after) {
+  try {
+    const [a, b] = await Promise.all([before.clone().text(), after.clone().text()]);
+    return a !== b;
+  } catch {
+    return false;
   }
-  return false;
 }
 
 async function announce(url) {
